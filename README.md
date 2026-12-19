@@ -7,7 +7,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 | `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
 | `site.js` | Light-delay calculator, the light-from-the-Sun strip, gallery arrows, screenshot viewer |
-| `img/` | Screenshots from prototype 0.519 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
+| `img/` | Screenshots from prototype 0.548 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
 | `fonts/` | Almendra (world names), SIL Open Font License |
 
 ## Proposal (2026-12-15)
@@ -24,6 +24,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 **Tone:** the game's UI rules. Plain sentences and real numbers, no story or flavour text, no emoji, Phosphor icons (regular), Almendra only for world names, red only for the rival (it appears only inside the screenshots), nothing green or teal, en dashes. No mention that it runs in a browser, and no mention of other games' names.
 
 **Round 3 (Vladimir 2026-12-18):** a top notice that the site is vibe-coded by Claude and who made the game, with a Credits button; a Credits section at the bottom; an in-game picture on each of the six feature cards; new screenshots from 0.519; roadmap with M17 Real rockets done and M18 next. NASA background pictures dropped to keep the one beige look.
+
+**Round 4 (Vladimir 2026-12-19):** progress to 0.549, new screenshots from 0.548 (new layout), and a Milestones button group under the roadmap blocks: one button per milestone (Early … M17, Now, M18, M19, Fusion, M20) shows what went into it. Each milestone is an `<article class="ms" id="ms-…">` in `index.html`; site.js shows one at a time (M17 first), without JS all show. History comes from the game's CHANGELOG and ROADMAP.
 
 **Decided (Vladimir 2026-12-15):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 
@@ -46,5 +48,6 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 ## Updating
 
 - New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
-- Version number: search `0.519` in `index.html` (chips, fact sheet, footer).
+- Version number: search `0.549` and `0.548` in `index.html` (chips, fact sheet, screenshot notes, footer).
+- New milestone: add a button in `.ms-bar` and an `<article class="ms">` with the same id; move the Now panel's content into it.
 - Icons: copy the `<path>` of a Phosphor regular icon into a new `<symbol id="i-name" viewBox="0 0 256 256">` in the sprite at the top of `index.html`, use it with `<svg class="i"><use href="#i-name"/></svg>`.

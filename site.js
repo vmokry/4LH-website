@@ -156,4 +156,20 @@
   $('boxClose').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
   box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+
+  // milestones: one panel at a time; without JS every panel shows
+  const msBtns = [...document.querySelectorAll('.ms-bar button')];
+  const pickMs = (id, focus) => {
+    msBtns.forEach((b) => { const on = b.dataset.ms === id; b.setAttribute('aria-pressed', on); if (on && focus) b.focus(); });
+    document.querySelectorAll('.ms').forEach((a) => { a.hidden = a.id !== 'ms-' + id; });
+  };
+  msBtns.forEach((b, i) => {
+    b.setAttribute('aria-controls', 'ms-' + b.dataset.ms);
+    b.addEventListener('click', () => pickMs(b.dataset.ms));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pickMs(msBtns[(i + d + msBtns.length) % msBtns.length].dataset.ms, true); }
+    });
+  });
+  if (msBtns.length) pickMs('m17');
 }

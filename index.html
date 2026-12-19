@@ -46,7 +46,7 @@
         <h1>Four Light-Hours</h1>
         <p class="lead">A real-time strategy game across the true-scale solar system. Ships fly in Newtonian gravity on real rocket fuel, and every order travels at the speed of light.</p>
         <ul class="chips">
-          <li>Prototype 0.519</li>
+          <li>Prototype 0.549</li>
           <li>In testing</li>
           <li>No release date</li>
         </ul>
@@ -100,12 +100,12 @@
         <article><img class="pic cover" src="img/c-planner.webp" loading="lazy" alt="The route planner beside a dashed transfer path from Earth to Mars."><div class="txt"><h3><svg class="i"><use href="#i-path"/></svg>Route planner</h3><p>One planner covers launch, transfer and landing as one trip: launch windows by month, propellant for each phase, fly-bys. A right click sends a ship on the cheapest window.</p></div></article>
         <article><img class="pic cover" src="img/c-sensors.webp" loading="lazy" alt="Rival ships drawn where they were last seen, with probable positions and the Sun's glare shading infrared."><div class="txt"><h3><svg class="i"><use href="#i-eye"/></svg>Sensors and fog</h3><p>Radar pings, passive listening and infrared heat from burning drives. The Sun's glare blinds infrared. A rival ship seen last week is drawn there, with a ring where it probably is now.</p></div></article>
         <article><img class="pic fit" src="img/c-race.webp" loading="lazy" alt="The points bar, your score against the rival, and the points per world."><div class="txt"><h3><svg class="i"><use href="#i-flag-banner"/></svg>A race for worlds</h3><p>A colony scores 3 points, a station or claim 1, a world past Jupiter 1 more. Short race: first to 20 points, or the higher score after 8 years. Long race: a deadline by engine era.</p></div></article>
-        <article><img class="pic fit" src="img/c-colonies.webp" loading="lazy" alt="Colony and station cards, and the Earth colony panel with population, Support and launch cost."><div class="txt"><h3><svg class="i"><use href="#i-buildings"/></svg>Colonies, stations, routes</h3><p>Colonies grow population, which brings Support to build ships and fills fuel depots. Launchers help ships off the ground. Stations on asteroids mine mineral; tankers and Mules carry fuel and mineral on repeating routes.</p></div></article>
+        <article><img class="pic fit" src="img/c-colonies.webp" loading="lazy" alt="Colony and station cards, and the Earth colony panel with its fuel depot, people, mineral, radar and infrared."><div class="txt"><h3><svg class="i"><use href="#i-buildings"/></svg>Colonies, stations, routes</h3><p>Colonies grow population, which brings Support to build ships and fills fuel depots. Launchers help ships off the ground. Stations on asteroids mine mineral; tankers and Mules carry fuel and mineral on repeating routes.</p></div></article>
         <article><img class="pic fit" src="img/c-time.webp" loading="lazy" alt="The time bar paused, and running at 2 years per second."><div class="txt"><h3><svg class="i"><use href="#i-clock"/></svg>Time as a control</h3><p>Pause and give orders at any time, then run from 1 hour to 2 years per second: hours for a moon landing, years for a cruise to Neptune.</p></div></article>
       </div>
       <h3 class="also-h">Also in the prototype</h3>
       <ul class="also">
-        <li>Ship hulls with module slots: tank, radar, infrared, cargo, mining, Spy telescope</li>
+        <li>Ship hulls with module slots: tank, radar, infrared, cargo, mining, Spy telescope that picks its own targets</li>
         <li>Refits that swap a ship's modules</li>
         <li>A Δv tab with each ship's rocket numbers</li>
         <li>Landing straight from the trip, with entry through the air on Earth</li>
@@ -127,7 +127,7 @@
           <button class="nav-btn" id="next" aria-label="Next screenshot"><svg class="i"><use href="#i-caret-right"/></svg></button>
         </div>
       </div>
-      <p class="small">From prototype 0.519. The interface is a working draft; the final look comes before release.</p>
+      <p class="small">From prototype 0.548. The interface is a working draft; the final look comes before release.</p>
       <div class="gallery" id="gallery" tabindex="0" aria-label="Screenshots, use left and right arrow keys">
         <figure class="shot"><button class="zoom" data-shot="1"><img src="img/light-delay.webp" loading="lazy" width="2400" height="1350" alt="Three radar orders travelling from Earth to far ships along dotted lines, each labelled with its arrival time."></button><figcaption>Three radar orders on their way from Earth. Each dotted line ends at its ship; the label says when the order arrives.</figcaption></figure>
         <figure class="shot"><button class="zoom" data-shot="2"><img src="img/planner.webp" loading="lazy" width="2400" height="1350" alt="Route planner panel for a Colony Starship from Earth to Mars, with departure bars by month and a dashed transfer orbit on the map."></button><figcaption>Route planner: a Colony Starship from Earth to Mars. Departure bars by month, the phases of the trip, and propellant for lift-off, boost and the trip.</figcaption></figure>
@@ -181,10 +181,12 @@
         </article>
         <article class="now">
           <h3><svg class="i"><use href="#i-hourglass"/></svg>Now</h3>
-          <p class="when">Play-testing M17</p>
+          <p class="when">Play-testing after M17</p>
           <ul>
             <li>Full games on the new rocket rules</li>
-            <li>Tuning the race for every engine era</li>
+            <li>A new screen layout: control panel bottom left, a key for every button</li>
+            <li>Ship, colony and world inspectors drawn as pictures</li>
+            <li>Routes drawn on the map</li>
             <li>Choosing what goes into M18</li>
           </ul>
         </article>
@@ -211,6 +213,170 @@
           </ul>
         </article>
       </div>
+      <h3 class="ms-h">Milestones</h3>
+      <p class="small ms-tip">Pick a milestone to see what went into it.</p>
+      <div class="ms-bar" role="group" aria-label="Milestones">
+        <button type="button" class="d" data-ms="early">Early</button>
+        <button type="button" class="d" data-ms="m10">M7–M10</button>
+        <button type="button" class="d" data-ms="m11">M11</button>
+        <button type="button" class="d" data-ms="m12">M12</button>
+        <button type="button" class="d" data-ms="m13">M13</button>
+        <button type="button" class="d" data-ms="m14">M14</button>
+        <button type="button" class="d" data-ms="m15">M15</button>
+        <button type="button" class="d" data-ms="m16">M16</button>
+        <button type="button" class="d" data-ms="m17">M17</button>
+        <button type="button" class="n" data-ms="now">Now</button>
+        <button type="button" class="p" data-ms="m18">M18</button>
+        <button type="button" class="p" data-ms="m19">M19</button>
+        <button type="button" class="p" data-ms="fusion">Fusion</button>
+        <button type="button" class="p" data-ms="m20">M20</button>
+      </div>
+      <div class="ms-panels">
+        <article class="ms" id="ms-early">
+          <div class="ms-head"><span class="tag d">Done</span><h4>Early prototypes</h4><p class="when">Versions 0.01–0.209 · 9 Nov – 2 Dec 2026</p><p>From a first playable test to the whole solar system with real orbits.</p></div>
+          <ul>
+            <li>Real orbital mechanics from the first build</li>
+            <li>A route planner, first as a 3D table, then on a flat map of the system</li>
+            <li>The whole solar system with its moons, eccentric orbits and Lagrange points</li>
+            <li>Start on any world; ships built on the ground</li>
+            <li>Orders that arrive with the light, and sighting reports that come back the same way</li>
+            <li>One speed of light for everything</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m10">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M7–M10 · Planner and sidebar</h4><p class="when">Versions 0.210–0.255 · 2–5 Dec 2026</p><p>Trips with stops, and the screen layout the game still builds on.</p></div>
+          <ul>
+            <li>Routes with several legs, fly-bys and refuel stops</li>
+            <li>Trip presets: Now, Economy, Fastest</li>
+            <li>Each side sees only the light that has reached it</li>
+            <li>A future timeline: see where everything will be</li>
+            <li>Order queues, a time bar, ship cards and an inspector</li>
+            <li>A start screen, and a rival whose captains plan their own trips</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m11">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M11 · Tracks and links</h4><p class="when">Versions 0.256–0.267 · 5 Dec 2026</p><p>Seeing where ships have been and whether you can still reach them.</p></div>
+          <ul>
+            <li>Ship tracks on the map</li>
+            <li>Uplink lines and link status</li>
+            <li>Warnings when a ship is running dry</li>
+            <li>Order lists that repeat</li>
+            <li>Fly-bys of moons, and a gravity map</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m12">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M12 · Commander and sensors</h4><p class="when">Versions 0.268–0.285 · 5 Dec 2026</p><p>Where you command from matters, and what you know depends on your sensors.</p></div>
+          <ul>
+            <li>A Commander who can board a ship and command from there</li>
+            <li>Sensor coverage, radar and infrared ranges</li>
+            <li>Tracks that build up over several sightings</li>
+            <li>The rival's status is only a guess</li>
+            <li>Heat traces of engine burns; contacts shown as diamonds</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m13">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M13 · Radar</h4><p class="when">Versions 0.286–0.290 · 6 Dec 2026</p><p>Radar that works like radar: the echo has to come back.</p></div>
+          <ul>
+            <li>A radar ping goes out and its echo comes back at the speed of light</li>
+            <li>Four stages of a contact, from a blip to a known ship type</li>
+            <li>Trips from a moon down to its planet</li>
+            <li>Smooth maps when zoomed in close</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m14">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M14 · Worlds</h4><p class="when">Versions 0.291–0.306 · 6 Dec 2026</p><p>Worlds became places to own.</p></div>
+          <ul>
+            <li>Sectors on every world, one colony each</li>
+            <li>Colonies founded on a free sector, for either side</li>
+            <li>Stations, and a ship that builds them</li>
+            <li>Refuel stops that wait for a tanker</li>
+            <li>Six more asteroids and dwarf planets</li>
+            <li>Units drawn as icons, a new time bar, world names in Almendra</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m15">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M15 · Modules</h4><p class="when">Versions 0.307–0.354 · 6–7 Dec 2026</p><p>Ships built from parts.</p></div>
+          <ul>
+            <li>Hulls with an engine slot and module slots</li>
+            <li>More engines give more push</li>
+            <li>Radar and infrared as modules</li>
+            <li>Refit by dragging modules between ships</li>
+            <li>Stations built from modules, and mining</li>
+            <li>One control panel for every unit</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m16">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M16 · Playable prototype</h4><p class="when">Versions 0.355–0.495 · 7–15 Dec 2026</p><p>The first version with a goal: a race for worlds you can win or lose.</p></div>
+          <ul>
+            <li>A race for points with a deadline, an early win and an end screen</li>
+            <li>Fuel only in tanks; lift-off needs enough thrust</li>
+            <li>Radar modes, pings heard as bearing lines, infrared range by burn size, the Sun's glare</li>
+            <li>A silent start, and a rival that plays aggressive or stealthy</li>
+            <li>Colonies, stations, launchers and worlds by size</li>
+            <li>A mineral loop: mining, a hauler and repeating routes</li>
+            <li>Real planet positions, and a start year set by engine power</li>
+            <li>A new player checklist, control groups and multi-select</li>
+            <li>The name Four Light-Hours</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m17">
+          <div class="ms-head"><span class="tag d">Done</span><h4>M17 · Real rockets</h4><p class="when">Versions 0.496–0.506 · 16 Dec 2026</p><p>Every number in a trip now comes from the rocket equation.</p></div>
+          <ul>
+            <li>A Δv tab with each ship's own rocket numbers, and a Fill button</li>
+            <li>Lift-off by thrust against weight, with heavier tanks</li>
+            <li>Landing straight from the trip, with entry through the air on Earth, Mars and Titan</li>
+            <li>The Spy telescope module</li>
+            <li>The booster launcher burns real fuel</li>
+            <li>A test of Mars at true engine power, and a retuned race</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-now">
+          <div class="ms-head"><span class="tag n">Now</span><h4>Since M17 · Play-testing</h4><p class="when">Versions 0.507–0.549 · 16–19 Dec 2026</p><p>Play-testing the new rules, and a new screen layout.</p></div>
+          <ul>
+            <li>A new layout: the control panel bottom left, the time bar in the bottom row, a key for every button</li>
+            <li>Inspectors for ships, colonies and worlds drawn as pictures, with tabs</li>
+            <li>Routes drawn on the map, and routes that pay for their fuel</li>
+            <li>One signal line for orders and reports</li>
+            <li>The Spy telescope picks its own targets</li>
+            <li>Colonies count colony kits; stations stand only on asteroids</li>
+            <li>Trips that wait for a launch window show the wait along the orbit</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m18">
+          <div class="ms-head"><span class="tag p">Next</span><h4>M18 · Eras and the outer system</h4><p class="when">Planned</p><p>Better engines, and reasons to go past Jupiter.</p></div>
+          <ul>
+            <li>Mineral buys the next engine era: nuclear thermal engines, refitted onto older ships</li>
+            <li>Thrust that follows the ship's mass in flight, with a g limit</li>
+            <li>Tankers that meet a fleet in flight</li>
+            <li>Gravity assists at Jupiter and Saturn, and a hint when one saves fuel</li>
+            <li>A rival that differs from game to game, reads your heat and bearing lines and uses the Spy telescope</li>
+            <li>Touch controls and a tutorial of short planning puzzles</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m19">
+          <div class="ms-head"><span class="tag p">Later</span><h4>M19 · Combat</h4><p class="when">Planned</p><p>Fighting across light delay.</p></div>
+          <ul>
+            <li>Weapons as modules: lasers, missiles and shields</li>
+            <li>Intercepts planned against a moving target you see late</li>
+            <li>Tankers and ammunition ships that travel with the fleet</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-fusion">
+          <div class="ms-head"><span class="tag p">Later</span><h4>Fusion era</h4><p class="when">Planned</p><p>Ships that can keep burning.</p></div>
+          <ul>
+            <li>Drives from 0.01 g up to 0.3 g torch ships</li>
+            <li>Built in orbital shipyards</li>
+            <li>A torch burn is seen across the whole system</li>
+          </ul>
+        </article>
+        <article class="ms" id="ms-m20">
+          <div class="ms-head"><span class="tag p">Later</span><h4>M20 · Other stars</h4><p class="when">Planned</p><p>Beyond four light-hours.</p></div>
+          <ul>
+            <li>Alpha Centauri and Barnard's Star</li>
+            <li>Orders that take years to arrive</li>
+          </ul>
+        </article>
+      </div>
       <p class="small">Also being explored: multiplayer. Plans can change after play-testing.</p>
     </div>
   </section>
@@ -233,7 +399,7 @@
             <tr><th>Genre</th><td>Real-time strategy, hard science fiction</td></tr>
             <tr><th>Setting</th><td>The solar system, 2027–2140</td></tr>
             <tr><th>Physics</th><td>Newtonian gravity, the rocket equation, signals at the speed of light</td></tr>
-            <tr><th>Status</th><td>Early prototype 0.519 (M17 Real rockets), in testing</td></tr>
+            <tr><th>Status</th><td>Early prototype 0.549 (after M17 Real rockets), in testing</td></tr>
             <tr><th>Release</th><td>No date</td></tr>
             <tr><th>Language</th><td>English</td></tr>
             <tr><th>Contact</th><td>fourlighthours@gmail.com</td></tr>
@@ -260,7 +426,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="small">© 2026 Four Light-Hours · Screenshots from prototype 0.519</p>
+    <p class="small">© 2026 Four Light-Hours · Screenshots from prototype 0.548</p>
   </div>
 </footer>
 
