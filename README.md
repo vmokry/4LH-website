@@ -1,0 +1,50 @@
+# Four Light-Hours – website
+
+A one-page site in plain HTML, CSS and JavaScript (no framework, no build step). Open `index.html` in a browser, or serve the folder with any static host (GitHub Pages works as is).
+
+| File | What it holds |
+|---|---|
+| `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
+| `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
+| `site.js` | Light-delay calculator, the light-from-the-Sun strip, gallery arrows, screenshot viewer |
+| `img/` | Screenshots from prototype 0.519 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
+| `fonts/` | Almendra (world names), SIL Open Font License |
+
+## Proposal (2026-12-15)
+
+**What small game sites do** (8 looked at: presskit() / dopresskit format, Dinosaur Polo Club and its Mini Metro press kit, Slipways on itch.io, Ex Aphelion on itch.io, Terra Invicta on Steam, guides from presskit.gg, impress.games and Game Developer):
+- One page per game: name, one-line pitch, the best screenshot or trailer at the top, then 4–6 screenshots, a short feature list, platforms, status, and links.
+- A fact sheet (developer, platforms, release, price, website, contact) and a plain email address instead of a contact form; press want an email, not a form.
+- Community links (Discord, YouTube) near the top and again at the bottom.
+- No "coming soon" page left alone for long: real content even at prototype stage.
+- Hard science fiction games (Terra Invicta) sell the realism in plain sentences: "a realistic simulation of Newtonian physics".
+
+**Sections** (round 2, after Vladimir's notes): top bar · hero (name, pitch, status chips, Write to us, Discord and YouTube as "soon", main screenshot, a line that the prototype looks plain for now) · four numbers · Built on real physics (Newtonian gravity, rocket fuel, the speed of light and the slower test light, with a moving Earth–Mars transfer diagram) · What you do (6 features) · Screenshots · Why Four Light-Hours (where the name comes from, light-delay calculator, light from the Sun to scale) · Roadmap (Done, Now, Next, Later) · Contact and fact sheet · credits.
+
+**Tone:** the game's UI rules. Plain sentences and real numbers, no story or flavour text, no emoji, Phosphor icons (regular), Almendra only for world names, red only for the rival (it appears only inside the screenshots), nothing green or teal, en dashes. No mention that it runs in a browser, and no mention of other games' names.
+
+**Round 3 (Vladimir 2026-12-18):** a top notice that the site is vibe-coded by Claude and who made the game, with a Credits button; a Credits section at the bottom; an in-game picture on each of the six feature cards; new screenshots from 0.519; roadmap with M17 Real rockets done and M18 next. NASA background pictures dropped to keep the one beige look.
+
+**Decided (Vladimir 2026-12-15):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
+
+**Still open:** Discord and YouTube links when they exist (replace the two `btn soon` spans and the two `card off` blocks); a press kit later needs a logo and a zip of screenshots.
+
+## Going live: Porkbun + GitHub Pages
+
+Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) and Porkbun's knowledge base, checked 2026-12-15.
+
+1. **Repository.** Done: https://github.com/vmokry/4LH-website (public), these files at the root of `main`, plus an empty `.nojekyll` so GitHub serves the files as they are. The `CNAME` file is not in the repository yet: GitHub writes it itself when the custom domain is saved in step 3. Until then the site is at https://vmokry.github.io/4LH-website/ (link previews use `fourlighthours.com`, so they work only once the domain is live).
+2. **Verify the domain first** (stops anyone else from claiming it): GitHub profile → Settings → Pages → Add a domain → `fourlighthours.com`. GitHub shows a TXT record (host like `_github-pages-challenge-vmokry`). Add it in Porkbun (step 4), then press Verify.
+3. **Turn Pages on:** repository → Settings → Pages → Source: Deploy from a branch, `main`, `/ (root)`. Custom domain: `fourlighthours.com`, Save.
+4. **Porkbun DNS:** Domain Management → the domain → DNS. Delete the default parking records (the `ALIAS` on the bare domain and the `*` wildcard `CNAME`, both pointing at Porkbun's parking page; GitHub warns against wildcard records). Then use Quick DNS Config → Github, or add by hand:
+   - `A` records on the bare domain: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - optional `AAAA`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - `CNAME` host `www` → `vmokry.github.io` (no repository name)
+5. **HTTPS:** after DNS works, tick Enforce HTTPS in repository → Settings → Pages (the box can take up to 24 hours to appear).
+6. **Email:** the Gmail address stays the contact; no mail records needed. Later, Porkbun email forwarding can send something like `hello@fourlighthours.com` on to the Gmail.
+
+## Updating
+
+- New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
+- Version number: search `0.519` in `index.html` (chips, fact sheet, footer).
+- Icons: copy the `<path>` of a Phosphor regular icon into a new `<symbol id="i-name" viewBox="0 0 256 256">` in the sprite at the top of `index.html`, use it with `<svg class="i"><use href="#i-name"/></svg>`.
