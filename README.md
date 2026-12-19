@@ -33,7 +33,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) and Porkbun's knowledge base, checked 2026-12-15.
 
-1. **Repository.** Done: https://github.com/vmokry/4LH-website (public), these files at the root of `main`, plus an empty `.nojekyll` so GitHub serves the files as they are. The `CNAME` file is not in the repository yet: GitHub writes it itself when the custom domain is saved in step 3. Until then the site is at https://vmokry.github.io/4LH-website/ (link previews use `fourlighthours.com`, so they work only once the domain is live).
+1. **Repository.** Done: https://github.com/vmokry/4LH-website (public), these files at the root of `main`, plus an empty `.nojekyll` so GitHub serves the files as they are. `CNAME` holds `fourlighthours.com` (domain verified 2026-12-19, Porkbun DNS records set the same day).
 2. **Verify the domain first** (stops anyone else from claiming it): GitHub profile → Settings → Pages → Add a domain → `fourlighthours.com`. GitHub shows a TXT record (host like `_github-pages-challenge-vmokry`). Add it in Porkbun (step 4), then press Verify.
 3. **Turn Pages on:** repository → Settings → Pages → Source: Deploy from a branch, `main`, `/ (root)`. Custom domain: `fourlighthours.com`, Save.
 4. **Porkbun DNS:** Domain Management → the domain → DNS. Delete the default parking records (the `ALIAS` on the bare domain and the `*` wildcard `CNAME`, both pointing at Porkbun's parking page; GitHub warns against wildcard records). Then use Quick DNS Config → Github, or add by hand:
