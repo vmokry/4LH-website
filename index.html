@@ -46,7 +46,7 @@
         <h1>Four Light-Hours</h1>
         <p class="lead">A real-time strategy game across the true-scale solar system. Ships fly in Newtonian gravity on real rocket fuel, and every order travels at the speed of light.</p>
         <ul class="chips">
-          <li>Prototype 0.551</li>
+          <li>Prototype 0.600</li>
           <li>In testing</li>
           <li>No release date</li>
         </ul>
@@ -58,8 +58,8 @@
         <p class="small">An early prototype: the look is plain for now, because the work so far went into the physics and the rules.</p>
       </div>
       <figure class="shot hero-shot">
-        <button class="zoom" data-shot="0" aria-label="Open screenshot: year 4 of a race"><img src="img/race.webp" width="2400" height="1350" alt="The game map in year 4 of a race: Earth, Venus and Mars on their orbits, blue player ships on planned paths, red rival ships last seen with probable positions."></button>
-        <figcaption>Year 4 of a Short race. Blue: your ships and planned paths. Red: the rival, drawn where it was last seen.</figcaption>
+        <button class="zoom" data-shot="0" aria-label="Open screenshot: year 5 of a race"><img src="img/race.webp" width="2400" height="1350" alt="The game map in year 5 of a race: Earth, Venus and Mars on their orbits, blue player ships on planned paths, a red rival contact near Earth, and the wedge where the Sun blinds infrared."></button>
+        <figcaption>Year 5 of a Short race. Blue: your ships and planned paths. Red: the rival, with a contact near Earth drawn where it was seen 22 hours ago. Shaded: where the Sun blinds infrared.</figcaption>
       </figure>
     </div>
   </section>
@@ -68,7 +68,7 @@
     <div class="wrap facts-grid">
       <div><b>37</b><span>worlds and the Sun, planets at their real positions</span></div>
       <div><b>4 h 10 min</b><span>for light from the Sun to reach Neptune</span></div>
-      <div><b>8</b><span>planet systems to start in</span></div>
+      <div><b>7</b><span>planet systems to start in</span></div>
       <div><b>2027–2140</b><span>start year, set by the engine era</span></div>
     </div>
   </section>
@@ -84,7 +84,7 @@
         </figure>
         <div class="pillars">
           <article><svg class="i big"><use href="#i-planet"/></svg><div><h3>Newtonian gravity</h3><p>Ships fly in the gravity of the Sun, every planet and every moon. Launch windows, transfer orbits, gravity assists, the Oberth effect, parking orbits and Lagrange points are real tools.</p></div></article>
-          <article><svg class="i big"><use href="#i-gas-pump"/></svg><div><h3>Rocket fuel</h3><p>Every ship carries real propellant mass. Its own dry mass, engines and tank set how much it can change its speed, by the rocket equation, and a ship lifts off only when its thrust beats its weight. Lifting off a planet with air costs far more than leaving a small moon. A full tank reaches a neighbouring planet; the outer system needs refuelling stops, tankers and stations.</p></div></article>
+          <article><svg class="i big"><use href="#i-gas-pump"/></svg><div><h3>Rocket fuel</h3><p>Every ship carries real propellant mass. Its own dry mass, engines and tank set how much it can change its speed, by the rocket equation, and a ship lifts off only when its thrust beats its weight. Lifting off a planet with air costs far more than leaving a small moon. A full tank reaches a neighbouring planet; the outer system needs refuelling stops, stations and tankers, because fuel only gets to orbit if a ship carries it up.</p></div></article>
           <article><svg class="i big"><use href="#i-broadcast"/></svg><div><h3>The speed of light</h3><p>Orders, reports and sensor contacts all travel at 299,792 km/s. A ship at Mars hears you 3 to 22 minutes later, a ship at Neptune about 4 hours later, and you see everything as it was, not as it is.</p><p class="small">For testing, light can also be slowed to 1&nbsp;% or 0.1&nbsp;% of its speed. The delays then feel like the much longer distances planned for later, such as trips to other stars.</p></div></article>
         </div>
       </div>
@@ -97,21 +97,25 @@
       <p class="intro">You start on one world with a few ships. You plan trips, found colonies and stations, and race a rival for worlds. Orders take minutes or hours to arrive, so you plan ahead and read the rival from old reports.</p>
       <div class="grid3 pics">
         <article><img class="pic cover" src="img/c-scale.webp" loading="lazy" alt="The whole solar system on the map, from the Sun out to the orbit of Neptune."><div class="txt"><h3><svg class="i"><use href="#i-ruler"/></svg>True-scale solar system</h3><p>Planets start where they really are on the start date. Moons, asteroids and dwarf planets orbit at true distances. The map zooms from Neptune's orbit down to one world.</p></div></article>
-        <article><img class="pic cover" src="img/c-planner.webp" loading="lazy" alt="The route planner beside a dashed transfer path from Earth to Mars."><div class="txt"><h3><svg class="i"><use href="#i-path"/></svg>Route planner</h3><p>One planner covers launch, transfer and landing as one trip: launch windows by month, propellant for each phase, fly-bys. A right click sends a ship on the cheapest window.</p></div></article>
-        <article><img class="pic cover" src="img/c-sensors.webp" loading="lazy" alt="Rival ships drawn where they were last seen, with probable positions and the Sun's glare shading infrared."><div class="txt"><h3><svg class="i"><use href="#i-eye"/></svg>Sensors and fog</h3><p>Radar pings, passive listening and infrared heat from burning drives. The Sun's glare blinds infrared. A rival ship seen last week is drawn there, with a ring where it probably is now.</p></div></article>
-        <article><img class="pic fit" src="img/c-race.webp" loading="lazy" alt="The points bar, your score against the rival, and the points per world."><div class="txt"><h3><svg class="i"><use href="#i-flag-banner"/></svg>A race for worlds</h3><p>A colony scores 3 points, a station or claim 1, a world past Jupiter 1 more. Short race: first to 20 points, or the higher score after 8 years. Long race: a deadline by engine era.</p></div></article>
-        <article><img class="pic fit" src="img/c-colonies.webp" loading="lazy" alt="Colony and station cards, and the Earth colony panel with its fuel depot, people, mineral, radar and infrared."><div class="txt"><h3><svg class="i"><use href="#i-buildings"/></svg>Colonies, stations, routes</h3><p>Colonies grow population, which brings Support to build ships and fills fuel depots. Launchers help ships off the ground. Stations on asteroids mine mineral; tankers and Mules carry fuel and mineral on repeating routes.</p></div></article>
+        <article><img class="pic cover" src="img/c-planner.webp" loading="lazy" alt="The route planner beside a dashed transfer path from Earth to Mars."><div class="txt"><h3><svg class="i"><use href="#i-path"/></svg>Route planner</h3><p>One planner covers launch, transfer and landing as one trip: the way up to orbit, a refuel stop first, launch windows by month, fly-bys and the propellant for each phase. A right click sends a ship on the cheapest window.</p></div></article>
+        <article><img class="pic cover" src="img/c-sensors.webp" loading="lazy" alt="A rival contact near Earth with its guessed course as a red dashed line, and the Sun's glare shading infrared."><div class="txt"><h3><svg class="i"><use href="#i-eye"/></svg>Sensors and fog</h3><p>Radar pings, passive listening, a Spy telescope and infrared heat from burning drives. The Sun's glare blinds infrared. A rival ship seen last week is drawn there, with a ring where it probably is now.</p></div></article>
+        <article><img class="pic fit" src="img/c-race.webp" loading="lazy" alt="The points bar, your score against the rival, and the points per world."><div class="txt"><h3><svg class="i"><use href="#i-flag-banner"/></svg>A race for worlds</h3><p>A colony scores 3 points, a station or claim 1, a world past Jupiter 1 more, and mineral brought home counts too. Short race: first to 20 points, or the higher score after 8 years. Long race: a deadline by engine era.</p></div></article>
+        <article><img class="pic fit" src="img/c-colonies.webp" loading="lazy" alt="Colony and station cards, and the Earth colony panel with its fuel depot, people, mineral, radar and infrared, drawn as houses."><div class="txt"><h3><svg class="i"><use href="#i-buildings"/></svg>Colonies, stations, routes</h3><p>Colonies grow by the people you send: a Colony Starship carries 100, and some are lost on a long trip. People bring Support to build ships and fill the fuel depot. Stations on asteroids mine mineral. Set up a Route between two bases, and tankers and Mules carry fuel and mineral on it, lap after lap.</p></div></article>
         <article><img class="pic fit" src="img/c-time.webp" loading="lazy" alt="The time bar paused, and running at 2 years per second."><div class="txt"><h3><svg class="i"><use href="#i-clock"/></svg>Time as a control</h3><p>Pause and give orders at any time, then run from 1 hour to 2 years per second: hours for a moon landing, years for a cruise to Neptune.</p></div></article>
       </div>
       <h3 class="also-h">Also in the prototype</h3>
       <ul class="also">
-        <li>Ship hulls with module slots: tank, radar, infrared, cargo, mining, Spy telescope that picks its own targets</li>
+        <li>Ship hulls with module slots: tank, radar, infrared, cargo, mining, colony and station kits, a Spy telescope</li>
         <li>Refits that swap a ship's modules</li>
+        <li>Six launchers to build, from a booster launcher to a space elevator; ships take turns on a busy one</li>
+        <li>Tankers that wait in orbit and top up the ships that arrive</li>
+        <li>Landing straight from the trip, with entry through the air on Earth, Mars and Titan</li>
         <li>A Δv tab with each ship's rocket numbers</li>
-        <li>Landing straight from the trip, with entry through the air on Earth</li>
+        <li>Pictures of the worlds up close, with the rings of the giant planets</li>
         <li>Order lists, control groups and keyboard keys for every button</li>
+        <li>Undo for orders given while paused</li>
         <li>A log that pauses on what matters</li>
-        <li>Eight planet systems to start in, and starts 2, 3 or 4 years into a game</li>
+        <li>Starts 2, 3 or 4 years into a game</li>
         <li>A new player checklist for the first game</li>
       </ul>
       <h3 class="also-h">Inspired by</h3>
@@ -134,13 +138,15 @@
           <button class="nav-btn" id="next" aria-label="Next screenshot"><svg class="i"><use href="#i-caret-right"/></svg></button>
         </div>
       </div>
-      <p class="small">From prototype 0.551. The interface is a working draft; the final look comes before release.</p>
+      <p class="small">From prototype 0.600. The interface is a working draft; the final look comes before release.</p>
       <div class="gallery" id="gallery" tabindex="0" aria-label="Screenshots, use left and right arrow keys">
-        <figure class="shot"><button class="zoom" data-shot="1"><img src="img/light-delay.webp" loading="lazy" width="2400" height="1350" alt="Three radar orders travelling from Earth to far ships along dotted lines, each labelled with its arrival time."></button><figcaption>Three radar orders on their way from Earth. Each dotted line ends at its ship; the label says when the order arrives.</figcaption></figure>
-        <figure class="shot"><button class="zoom" data-shot="2"><img src="img/planner.webp" loading="lazy" width="2400" height="1350" alt="Route planner panel for a Colony Starship from Earth to Mars, with departure bars by month and a dashed transfer orbit on the map."></button><figcaption>Route planner: a Colony Starship from Earth to Mars. Departure bars by month, the phases of the trip, and propellant for lift-off, boost and the trip.</figcaption></figure>
-        <figure class="shot"><button class="zoom" data-shot="3"><img src="img/system.webp" loading="lazy" width="2400" height="1350" alt="The whole map zoomed out to Neptune's orbit; the inner planets and Jupiter sit in a small cluster in the middle."></button><figcaption>The whole map at true scale. Neptune's orbit is 30 AU from the Sun; Earth, Mars and Jupiter fit in the small cluster in the middle.</figcaption></figure>
-        <figure class="shot"><button class="zoom" data-shot="4"><img src="img/detail.webp" loading="lazy" width="2400" height="1350" alt="The Earth system in its own view next to the main map, with the colony panel open."></button><figcaption>The Earth system in its own view beside the main map, with the Earth colony selected. Red marks at the Moon: rival units seen there.</figcaption></figure>
-        <figure class="shot"><button class="zoom" data-shot="5"><img src="img/start.webp" loading="lazy" width="2400" height="1350" alt="Start screen with home system choice, start units, start time, rival race type and advanced options."></button><figcaption>Start screen: your home system, what you start with, when you start, and a Short or Long race against the rival.</figcaption></figure>
+        <figure class="shot"><button class="zoom" data-shot="1"><img src="img/light-delay.webp" loading="lazy" width="2400" height="1350" alt="Orders travelling from Earth to far ships along dotted lines, each labelled with its arrival time."></button><figcaption>Orders on their way from Earth. Each dotted line ends at its ship; the label says when the order arrives.</figcaption></figure>
+        <figure class="shot"><button class="zoom" data-shot="2"><img src="img/planner.webp" loading="lazy" width="2400" height="1350" alt="Route planner panel for a Colony Starship from Earth to Mars, with departure bars by month and a dashed transfer orbit on the map."></button><figcaption>Route planner: a Colony Starship from Earth to Mars. The way up to orbit, departure and arrival bars by month, the phases of the trip, and how many of its 100 people arrive.</figcaption></figure>
+        <figure class="shot"><button class="zoom" data-shot="3"><img src="img/route.webp" loading="lazy" width="2400" height="1350" alt="The Route from Eros to Earth selected: a wide band on the map, and its bar above the Mule that flies it."></button><figcaption>A Route from the Eros station to Earth: a band on the map, and a bar over the Mule that flies it. Its panel shows the next launch window and the mineral it brings a year.</figcaption></figure>
+        <figure class="shot"><button class="zoom" data-shot="4"><img src="img/saturn.webp" loading="lazy" width="2400" height="1350" alt="Saturn up close in grey, with its C, B, A and F rings and the orbits of its moons."></button><figcaption>Saturn up close, with its rings and the orbits of its moons, all to scale. The pictures come from NASA photos.</figcaption></figure>
+        <figure class="shot"><button class="zoom" data-shot="5"><img src="img/system.webp" loading="lazy" width="2400" height="1350" alt="The whole map zoomed out to Neptune's orbit; the inner planets and Jupiter sit in a small cluster in the middle."></button><figcaption>The whole map at true scale. Neptune's orbit is 30 AU from the Sun; Earth, Mars and Jupiter fit in the small cluster in the middle.</figcaption></figure>
+        <figure class="shot"><button class="zoom" data-shot="6"><img src="img/detail.webp" loading="lazy" width="2400" height="1350" alt="The Earth system in its own view next to the main map, with the colony panel open."></button><figcaption>The Earth system in its own view beside the main map, with the Earth colony selected: its fuel depot, people, mineral, radar and infrared.</figcaption></figure>
+        <figure class="shot"><button class="zoom" data-shot="7"><img src="img/start.webp" loading="lazy" width="2400" height="1350" alt="Start screen with home system choice, start units, start time, rival race type and advanced options."></button><figcaption>Start screen: your home system, what you start with, when you start, and a Short or Long race against the rival.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -190,10 +196,10 @@
           <h3><svg class="i"><use href="#i-hourglass"/></svg>Now</h3>
           <p class="when">Play-testing after M17</p>
           <ul>
-            <li>Full games on the new rocket rules</li>
-            <li>A new screen layout: control panel bottom left, a key for every button</li>
-            <li>Ship, colony and world inspectors drawn as pictures</li>
-            <li>Routes drawn on the map</li>
+            <li>Colonies that grow by the people you send</li>
+            <li>Routes between bases that ships join and fly by themselves</li>
+            <li>Launchers, tankers and refuelling in orbit, tested ship by ship</li>
+            <li>A new planner and screen layout, and pictures of the worlds</li>
             <li>Choosing what goes into M18</li>
           </ul>
         </article>
@@ -338,16 +344,17 @@
           </ul>
         </article>
         <article class="ms" id="ms-now">
-          <div class="ms-head"><span class="tag n">Now</span><h4>Since M17 · Play-testing</h4><p class="when">Versions 0.507–0.551 · 16–19 Dec 2026</p><p>Play-testing the new rules, and a new screen layout.</p></div>
+          <div class="ms-head"><span class="tag n">Now</span><h4>Since M17 · Play-testing</h4><p class="when">Versions 0.507–0.600 · 16–21 Dec 2026</p><p>Play-testing the new rules, and more than 90 small versions of fixes and changes.</p></div>
           <ul>
-            <li>A new layout: the control panel bottom left, the time bar in the bottom row, a key for every button</li>
-            <li>Inspectors for ships, colonies and worlds drawn as pictures, with tabs</li>
-            <li>Routes drawn on the map, and routes that pay for their fuel</li>
-            <li>One signal line for orders and reports</li>
-            <li>The Spy telescope picks its own targets</li>
-            <li>Colonies count colony kits; stations stand only on asteroids</li>
-            <li>Trips that wait for a launch window show the wait along the orbit</li>
-            <li>No fuel from nowhere: new ships fill up from the colony depot, and fuel reaches orbit only on a tanker</li>
+            <li>People: a colony kit carries 100, long trips lose some, colonies grow, and the empty hull stays to be reused</li>
+            <li>Routes made between two bases, with a bar over their ships and a band on the map</li>
+            <li>Six launchers to pick from for each launch; ships wait their turn on a busy one</li>
+            <li>No fuel from nowhere: tankers bring it up, wait in orbit and top up ships; a trip can refuel first</li>
+            <li>A planner in two columns, and launch windows that no longer change with the day you ask</li>
+            <li>A new layout: control panel bottom left, time bar in the bottom row, a key for every button</li>
+            <li>Ships, colonies and worlds drawn as pictures in their panels; an Orders tab for each</li>
+            <li>World pictures from NASA photos, and rings on the giant planets</li>
+            <li>Smaller module slots: 8 on a Medium hull, 5 on a Short one</li>
           </ul>
         </article>
         <article class="ms" id="ms-m18">
@@ -385,7 +392,24 @@
           </ul>
         </article>
       </div>
-      <p class="small">Also being explored: multiplayer. Plans can change after play-testing.</p>
+      <h3 class="ms-h" id="ideas">Ideas</h3>
+      <p class="small ms-tip">Not planned yet. An idea moves to the roadmap when it is picked.</p>
+      <ul class="also">
+        <li>Ships that look like their era: slim rockets now, freer shapes once they are built in orbit or on airless moons</li>
+        <li>Stealth: hull shapes and coatings that radar sees only from closer</li>
+        <li>Robots that build and mine, while people make Support</li>
+        <li>A people carrier that brings settlers on a Route</li>
+        <li>Colony buildings: a factory, launch pads, a fuel plant</li>
+        <li>Small satellites carried as cargo and released on the way</li>
+        <li>A satellite constellation that watches all traffic around one world</li>
+        <li>Orders passed on through your own ships and stations</li>
+        <li>Ion thrusters for slow, cheap moves of satellites</li>
+        <li>Comets</li>
+        <li>Captains with their own judgement and morale</li>
+        <li>Plain explanations of the real physics inside the game</li>
+        <li>Multiplayer</li>
+      </ul>
+      <p class="small ideas-end">Plans can change after play-testing.</p>
     </div>
   </section>
 
@@ -408,7 +432,7 @@
             <tr><th>Setting</th><td>The solar system, 2027–2140</td></tr>
             <tr><th>Inspired by</th><td><i>Ad Astra</i>, <i>For All Mankind</i>, <i>The Expanse</i>, <i>Homeworld</i></td></tr>
             <tr><th>Physics</th><td>Newtonian gravity, the rocket equation, signals at the speed of light</td></tr>
-            <tr><th>Status</th><td>Early prototype 0.551 (after M17 Real rockets), in testing</td></tr>
+            <tr><th>Status</th><td>Early prototype 0.600 (after M17 Real rockets), in testing</td></tr>
             <tr><th>Release</th><td>No date</td></tr>
             <tr><th>Language</th><td>English</td></tr>
             <tr><th>Contact</th><td>fourlighthours@gmail.com</td></tr>
@@ -427,6 +451,7 @@
       <div><dt>Code</dt><dd>Claude (Anthropic), written to Vladimir's design</dd></div>
       <div><dt>This website</dt><dd>Vibe-coded by Claude as a provisional page</dd></div>
       <div><dt>Planet positions</dt><dd>JPL approximate planetary elements</dd></div>
+      <div><dt>World pictures</dt><dd>Based on NASA photos</dd></div>
       <div><dt>Icons</dt><dd><a href="https://phosphoricons.com">Phosphor Icons</a> (MIT)</dd></div>
       <div><dt>World names</dt><dd>Almendra by Ana Sanfelippo (SIL Open Font License)</dd></div>
     </dl>
@@ -435,7 +460,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="small">© 2026 Four Light-Hours · Screenshots from prototype 0.551</p>
+    <p class="small">© 2026 Four Light-Hours · Screenshots from prototype 0.600</p>
   </div>
 </footer>
 
