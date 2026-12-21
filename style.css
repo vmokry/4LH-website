@@ -1,4 +1,5 @@
 @font-face { font-family: 'Almendra'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/almendra-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Almendra'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/almendra-latin-700.woff2) format('woff2'); }
 
 /* Colours from the game's Tuning table: paper ground, ink, navy interface, your side's blue, mineral gold. Red is the rival's colour and stays in the screenshots only. */
 :root {
@@ -21,10 +22,11 @@
 html { scroll-padding-top: 72px; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-x: clip; }
 a { color: var(--link); }
-h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; }
-h1 { font-size: clamp(32px, 4vw, 52px); letter-spacing: -.01em; white-space: nowrap; }
-h2 { font-size: clamp(28px, 3.4vw, 38px); }
-h3 { font-size: 18px; }
+/* Almendra looks small for its size, so the headings run larger than the body font would need */
+h1, h2, h3 { font-family: 'Almendra', Georgia, serif; font-weight: 700; line-height: 1.1; margin: 0 0 .5em; }
+h1 { font-size: clamp(36px, 4.5vw, 58px); white-space: nowrap; }
+h2 { font-size: clamp(33px, 4vw, 46px); }
+h3 { font-size: 22px; }
 p { margin: 0 0 1em; max-width: 68ch; }
 .small { font-size: 14px; color: var(--muted); }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
@@ -37,7 +39,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 /* top bar */
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; gap: 24px; min-height: 56px; }
-.brand { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand { font-family: 'Almendra', Georgia, serif; font-weight: 700; font-size: 22px; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .top nav { display: flex; gap: 4px; margin-left: auto; }
 .top nav a { color: var(--ink); text-decoration: none; padding: 10px 12px; border-radius: 6px; font-size: 15px; white-space: nowrap; }
 .top nav a:hover { background: var(--band); }
@@ -172,7 +174,7 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .orbitfig .ship { fill: var(--blue); }
 .pillars { display: grid; gap: 16px; }
 .pillars article { display: flex; gap: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
-.pillars h3 { font-size: 22px; }
+.pillars h3 { font-size: 26px; }
 .pillars p { font-size: 16px; margin: 0 0 .6em; }
 .pillars p:last-child { margin-bottom: 0; }
 
@@ -181,7 +183,7 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .road article { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 10px; padding: 20px; }
 .road article.done { border-top-color: var(--navy); }
 .road article.now { border-top-color: var(--blue); }
-.road h3 { display: flex; align-items: center; gap: 8px; font-size: 20px; margin-bottom: 4px; }
+.road h3 { display: flex; align-items: center; gap: 8px; font-size: 24px; margin-bottom: 4px; }
 .road h3 .i { color: var(--blue); }
 .road .when { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
 .road ul { margin: 0; padding-left: 18px; font-size: 15px; }
@@ -228,7 +230,7 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 @media (max-width: 600px) { .credits { grid-template-columns: minmax(0, 1fr); } .notice-row { flex-direction: column; align-items: flex-start; gap: 8px; } }
 
 /* milestones */
-.ms-h { margin: 40px 0 4px; font-size: 20px; }
+.ms-h { margin: 40px 0 4px; font-size: 24px; }
 .ms-tip { margin: 0 0 12px; }
 .ms-bar { display: flex; flex-wrap: wrap; margin-bottom: 16px; }
 .ms-bar button { font: 15px "Helvetica Neue", Helvetica, Arial, sans-serif; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); margin-left: -1px; background: var(--card); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }

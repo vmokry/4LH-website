@@ -8,7 +8,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
 | `site.js` | Light-delay calculator, the light-from-the-Sun strip, gallery arrows, screenshot viewer |
 | `img/` | Screenshots from prototype 0.600 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
-| `fonts/` | Almendra (world names), SIL Open Font License |
+| `fonts/` | Almendra (headings h1–h3 and world names), SIL Open Font License |
 
 ## Proposal (2026-12-15)
 
@@ -21,7 +21,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Sections** (round 2, after Vladimir's notes): top bar · hero (name, pitch, status chips, Write to us, Discord and YouTube as "soon", main screenshot, a line that the prototype looks plain for now) · four numbers · Built on real physics (Newtonian gravity, rocket fuel, the speed of light and the slower test light, with a moving Earth–Mars transfer diagram) · What you do (6 features) · Screenshots · Why Four Light-Hours (where the name comes from, light-delay calculator, light from the Sun to scale) · Roadmap (Done, Now, Next, Later) · Contact and fact sheet · credits.
 
-**Tone:** the game's UI rules. Plain sentences and real numbers, no story or flavour text, no emoji, Phosphor icons (regular), Almendra only for world names, red only for the rival (it appears only inside the screenshots), nothing green or teal, en dashes. No mention that it runs in a browser, and no mention of other games that took a similar name (inspirations are fine: Vladimir 2026-12-19 asked for an Inspired by list).
+**Tone:** the game's UI rules. Plain sentences and real numbers, no story or flavour text, no emoji, Phosphor icons (regular), Almendra for headings (h1–h3, Vladimir 2026-12-21) and world names, red only for the rival (it appears only inside the screenshots), nothing green or teal, en dashes. No mention that it runs in a browser, and no mention of other games that took a similar name (inspirations are fine: Vladimir 2026-12-19 asked for an Inspired by list).
 
 **Round 3 (Vladimir 2026-12-18):** a top notice that the site is vibe-coded by Claude and who made the game, with a Credits button; a Credits section at the bottom; an in-game picture on each of the six feature cards; new screenshots from 0.519; roadmap with M17 Real rockets done and M18 next. NASA background pictures dropped to keep the one beige look.
 
