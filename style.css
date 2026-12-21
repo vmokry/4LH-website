@@ -212,8 +212,9 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .pics h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
 .pics h3 .i { color: var(--blue); }
 .also-h { margin: 36px 0 12px; }
-.also { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; font-size: 15px; }
-.also li { padding-left: 16px; position: relative; }
+/* text columns, not a grid: a two-line item must not leave a gap beside it */
+.also { margin: 0; padding: 0; list-style: none; columns: 3 260px; column-gap: 32px; font-size: 15px; }
+.also li { padding: 0 0 8px 16px; position: relative; break-inside: avoid; }
 .also li::before { content: "·"; position: absolute; left: 2px; color: var(--blue); font-weight: 700; }
 
 /* credits */
@@ -224,7 +225,7 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .foot { padding: 20px 0 32px; }
 
 @media (max-width: 900px) { .credits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .also, .credits { grid-template-columns: minmax(0, 1fr); } .notice-row { flex-direction: column; align-items: flex-start; gap: 8px; } }
+@media (max-width: 600px) { .credits { grid-template-columns: minmax(0, 1fr); } .notice-row { flex-direction: column; align-items: flex-start; gap: 8px; } }
 
 /* milestones */
 .ms-h { margin: 40px 0 4px; font-size: 20px; }
