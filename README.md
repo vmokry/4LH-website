@@ -6,7 +6,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 |---|---|
 | `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
-| `site.js` | Light-delay calculator, the light-from-the-Sun strip, gallery arrows, screenshot viewer |
+| `site.js` | Light-delay calculator, the light-from-the-Sun strip (drag, arrow keys, Play; linked both ways with the calculator), gallery arrows, screenshot viewer |
 | `img/` | Screenshots from prototype 0.600 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
 | `fonts/` | Almendra (headings h1–h3 and world names), SIL Open Font License |
 

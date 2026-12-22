@@ -21,43 +21,46 @@
   const range = (w) => w.s || [Math.abs(w.a - 1) * AU_S, (w.a + 1) * AU_S];
   const seg = $('worlds');
   seg.innerHTML = WORLDS.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="false">${w.n}</button>`).join('');
+  // the world picked above, lit on the strip below (the Moon shares Earth's place there)
+  const homeOf = (n) => (n === 'Moon' ? 'Earth' : n);
+  let picked = '';
   const pick = (i) => {
     const w = WORLDS[i], [lo, hi] = range(w);
     for (const b of seg.children) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
+    picked = homeOf(w.n); mark();
     $('oneWay').textContent = `${fmt(lo)} – ${fmt(hi)}`;
     $('round').textContent = `${fmt(2 * lo)} – ${fmt(2 * hi)}`;
     $('calcNote').textContent = w.s ? 'Range from the Moon’s closest to its farthest point.' : 'Range from the closest to the farthest point of average orbits.';
   };
-  seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
-  pick(WORLDS.length - 1);
+  seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pick(+b.dataset.i); glideTo(homeOf(WORLDS[+b.dataset.i].n)); } });
 
-  // Light from the Sun to each planet, drawn to scale in time; a pulse runs Sun -> Neptune on a loop
+  // Light from the Sun to each planet, drawn to scale in time. The light runs Sun -> Neptune on a loop until the visitor drags it or picks a world
   const PLANETS = [
     { n: 'Mercury', a: 0.387 }, { n: 'Venus', a: 0.723 }, { n: 'Earth', a: 1 }, { n: 'Mars', a: 1.524 },
-    { n: 'Jupiter', a: 5.203 }, { n: 'Saturn', a: 9.537 }, { n: 'Uranus', a: 19.19 }, { n: 'Neptune', a: 30.07 },
+    { n: 'Ceres', a: 2.77 }, { n: 'Jupiter', a: 5.203 }, { n: 'Saturn', a: 9.537 }, { n: 'Uranus', a: 19.19 }, { n: 'Neptune', a: 30.07 },
   ];
-  const svg = $('strip'), NS = 'http://www.w3.org/2000/svg', MAX = 4.5 * 3600;
+  const svg = $('strip'), MAX = 4.5 * 3600;
   let geo = null;
   const draw = () => {
     const W = svg.clientWidth, narrow = W < 640;
     let h = '';
     if (narrow) {
       // phones: one row per world, bar length = light time
-      const ROWS = [PLANETS[3], ...PLANETS.slice(4)], L = 78, R = W - 70, x = (s) => L + (R - L) * s / MAX, H = 26;
-      svg.style.height = (ROWS.length * H + 30) + 'px';
+      const ROWS = PLANETS, L = 78, R = W - 70, x = (s) => L + (R - L) * s / MAX, H = 26;
+      svg.style.height = (ROWS.length * H + 44) + 'px';
       ROWS.forEach((p, i) => {
         const y = 14 + i * H, s = p.a * AU_S;
-        h += `<text class="w" x="0" y="${y + 5}">${p.n}</text><line class="axis" x1="${L}" y1="${y}" x2="${x(s)}" y2="${y}"/><circle class="orbit" cx="${x(s)}" cy="${y}" r="4"/><text class="t" x="${x(s) + 8}" y="${y + 4}">${fmt(s)}</text>`;
+        h += `<text class="w" data-n="${p.n}" x="0" y="${y + 5}">${p.n}</text><line class="axis" x1="${L}" y1="${y}" x2="${x(s)}" y2="${y}"/><circle class="orbit" data-n="${p.n}" cx="${x(s)}" cy="${y}" r="4"/><text class="t" data-n="${p.n}" x="${x(s) + 8}" y="${y + 4}">${fmt(s)}</text>`;
       });
       const yb = 14 + ROWS.length * H;
-      for (let k = 0; k <= 4; k++) h += `<text class="t" x="${x(k * 3600)}" y="${yb}" text-anchor="middle">${k} h</text>`;
-      h += `<line class="beam" id="beam" x1="${L}" y1="2" x2="${L}" y2="${yb - 14}"/>`;
+      for (let k = 0; k <= 4; k++) h += `<text class="t" x="${x(k * 3600)}" y="${yb + 16}" text-anchor="middle">${k} h</text>`;
+      h += `<line class="beam" id="beam" x1="${L}" y1="2" x2="${L}" y2="${yb - 8}"/><circle class="front" id="front" cx="${L}" cy="${yb - 8}" r="8"/>`;
       svg.innerHTML = h;
-      geo = { x, v: true };
+      geo = { x, L, R, v: true }; mark(); showLight();
       return;
     }
     svg.style.height = '';
-    const L = 14, R = W - 14, Y = 92;
+    const L = 14, R = W - 14, Y = 112;
     const x = (s) => L + (R - L) * s / MAX;
     h += `<line class="axis" x1="${L}" y1="${Y}" x2="${R}" y2="${Y}"/>`;
     for (let k = 0; k <= 4; k++) h += `<line class="tick" x1="${x(k * 3600)}" y1="${Y + 6}" x2="${x(k * 3600)}" y2="${Y + 14}"/><text class="t" x="${x(k * 3600)}" y="${Y + 30}" text-anchor="${k ? 'middle' : 'start'}">${k ? k + ' h' : '0'}</text>`;
@@ -65,38 +68,80 @@
     h += `<circle class="sun" cx="${L}" cy="${Y}" r="9"/>`;
     for (const p of PLANETS) {
       const s = p.a * AU_S, px = x(s), end = p.n === 'Neptune' ? 'end' : 'middle';
-      h += `<circle class="orbit" cx="${px}" cy="${Y}" r="${p.a > 4 ? 5 : 3}"/>`;
-      if (p.a > 4) h += `<text class="w" x="${px}" y="${Y - 34}" text-anchor="${end}">${p.n}</text><text class="t" x="${px}" y="${Y - 16}" text-anchor="${end}">${fmt(s)}</text>`;
+      h += `<circle class="orbit" data-n="${p.n}" cx="${px}" cy="${Y}" r="${p.a > 2 ? (p.a > 4 ? 5 : 4) : 3}"/>`;
+      if (p.a > 2) h += `<text class="w" data-n="${p.n}" x="${px}" y="${Y - 34}" text-anchor="${end}">${p.n}</text><text class="t" data-n="${p.n}" x="${px}" y="${Y - 16}" text-anchor="${end}">${fmt(s)}</text>`;
     }
     // the four inner planets share 13 minutes: one bracket, one label
     const x0 = x(0.387 * AU_S), x1 = x(1.524 * AU_S);
-    h += `<path class="brk" d="M${x0} ${Y - 12} V${Y - 18} H${x1} V${Y - 12}"/>`;
-    h += `<text class="w" x="${x0}" y="${Y - 58}">Mercury, Venus, Earth, Mars</text><text class="t" x="${x0}" y="${Y - 40}">3 to 13 min</text>`;
-    h += `<circle class="front" id="front" cx="${L}" cy="${Y}" r="5" opacity="0"/>`;
+    h += `<path class="brk" d="M${x0} ${Y - 12} V${Y - 18} H${x1} V${Y - 12} M${(x0 + x1) / 2} ${Y - 18} V${Y - 54}"/>`;
+    h += `<text class="w" x="${x0}" y="${Y - 78}">${PLANETS.slice(0, 4).map((p) => `<tspan data-n="${p.n}">${p.n}</tspan>`).join(', ')}</text><text class="t" x="${x0}" y="${Y - 60}">3 to 13 min</text>`;
+    h += `<circle class="front" id="front" cx="${L}" cy="${Y}" r="8"/>`;
     svg.innerHTML = h;
-    geo = { x, Y };
+    geo = { x, L, R }; mark(); showLight();
   };
-  const ro = new ResizeObserver(draw);
-  ro.observe(svg);
+  const mark = () => { for (const e of svg.querySelectorAll('[data-n]')) e.classList.toggle('on', e.dataset.n === picked); };
 
-  // the pulse: 1 second on screen = 30 minutes of light
-  const clock = $('clock'), LOOP = 9.6;
+  // The light: sec = how far it has run. It plays by itself (1 second on screen = 30 minutes of light),
+  // glides to a world picked above, or follows the pointer and the arrow keys.
+  const clock = $('clock'), playBtn = $('play'), END = PLANETS[PLANETS.length - 1].a * AU_S, RATE = 1800, REST = 1.2;
+  let sec = 0, playing = !reduce, rest = 0, glide = null, last = 0;
+  const showLight = () => {
+    if (!geo) return;
+    const beam = $('beam'), px = geo.x(sec);
+    if (geo.v) beam.setAttribute('x1', px);
+    beam.setAttribute('x2', px); $('front').setAttribute('cx', px);
+    const here = PLANETS.find((p) => Math.abs(p.a * AU_S - sec) < 1), past = PLANETS.filter((p) => p.a * AU_S <= sec).pop();
+    const text = (sec < 1 ? '0 min' : fmt(sec)) + (here ? ` · at ${here.n}` : past ? ` · past ${past.n}` : '');
+    clock.textContent = `Light from the Sun: ${text}`;
+    svg.setAttribute('aria-valuenow', Math.round(sec / 60)); svg.setAttribute('aria-valuetext', text);
+  };
+  const setPlaying = (on) => { playing = on; playBtn.setAttribute('aria-label', on ? 'Pause the light' : 'Play the light'); playBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play'); };
+  const glideTo = (n) => {
+    const to = PLANETS.find((p) => p.n === n).a * AU_S;
+    setPlaying(false);
+    if (reduce) { sec = to; showLight(); } else glide = { from: sec, to, t: 0 };
+  };
   const tick = (now) => {
-    if (geo) {
-      const t = (now / 1000) % LOOP, s = Math.min(t / LOOP * MAX * 1.02, 4.17 * 3600);
-      const beam = $('beam'), front = $('front');
-      if (beam) {
-        const px = geo.x(s);
-        if (geo.v) { beam.setAttribute('x1', px); beam.setAttribute('x2', px); }
-        else { beam.setAttribute('x2', px); front.setAttribute('cx', px); front.setAttribute('opacity', 1); }
-        const past = PLANETS.filter((p) => p.a * AU_S <= s).pop();
-        clock.textContent = `Light from the Sun: ${fmt(Math.max(s, 1))}` + (past ? ` · past ${past.n}` : '');
-      }
+    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+    if (glide) {
+      glide.t = Math.min(glide.t + dt / 0.7, 1);
+      sec = glide.t === 1 ? glide.to : glide.from + (glide.to - glide.from) * (1 - (1 - glide.t) ** 3);
+      if (glide.t === 1) glide = null;
+      showLight();
+    } else if (playing) {
+      if (sec >= END) { rest += dt; if (rest > REST) { rest = 0; sec = 0; } } else sec = Math.min(sec + dt * RATE, END);
+      showLight();
     }
     requestAnimationFrame(tick);
   };
-  if (reduce) clock.textContent = 'Light from the Sun: Earth 8 min 19 s, Neptune 4 h 10 min';
-  else requestAnimationFrame(tick);
+
+  // A hand on the light: it stops playing; close to a world it snaps there, and that world is picked above too
+  const scrub = (to) => {
+    setPlaying(false); glide = null;
+    sec = Math.max(0, Math.min(MAX, to)); showLight();
+    const here = PLANETS.find((p) => Math.abs(p.a * AU_S - sec) < 1), i = here ? WORLDS.findIndex((w) => w.n === here.n) : -1;
+    if (i >= 0 && picked !== here.n) pick(i);
+  };
+  const scrubTo = (clientX) => {
+    const px = clientX - svg.getBoundingClientRect().left, near = PLANETS.reduce((a, p) => (Math.abs(geo.x(p.a * AU_S) - px) < Math.abs(geo.x(a.a * AU_S) - px) ? p : a));
+    scrub(Math.abs(geo.x(near.a * AU_S) - px) <= 5 ? near.a * AU_S : (px - geo.L) / (geo.R - geo.L) * MAX);
+  };
+  let held = false;
+  svg.addEventListener('pointerdown', (e) => { if (e.button) return; held = true; svg.setPointerCapture(e.pointerId); scrubTo(e.clientX); });
+  svg.addEventListener('pointermove', (e) => { if (held) scrubTo(e.clientX); });
+  for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { held = false; });
+  svg.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 300, ArrowUp: 300, ArrowLeft: -300, ArrowDown: -300, PageUp: 1800, PageDown: -1800 }[e.key];
+    if (step) scrub(sec + step); else if (e.key === 'Home') scrub(0); else if (e.key === 'End') scrub(MAX); else return;
+    e.preventDefault();
+  });
+  playBtn.addEventListener('click', () => { glide = null; if (!playing && sec >= END) sec = 0; setPlaying(!playing); });
+
+  pick(WORLDS.length - 1);
+  if (reduce) sec = END;
+  setPlaying(playing);
+  new ResizeObserver(draw).observe(svg);
+  requestAnimationFrame(tick);
 
   // Earth -> Mars on the cheapest transfer (Hohmann). Kepler's equation gives the ship's true speed
   // along the ellipse; Earth and Mars move at their real rates. Units: AU and years, GM of the Sun = 4π².
