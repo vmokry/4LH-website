@@ -7,7 +7,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 | `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
 | `site.js` | Light-delay calculator, the light-from-the-Sun strip (click a world, drag, arrow keys, Play; linked both ways with the calculator), gallery arrows, screenshot viewer |
-| `img/` | Screenshots from prototype 0.620 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews, `icon.svg` / `icon-32.png` / `icon-180.png` for browser tabs and the home screen |
+| `img/` | Screenshots from prototype 0.641 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews, `icon.svg` / `icon-32.png` / `icon-180.png` for browser tabs and the home screen |
 | `fonts/` | The game's four fonts, SIL Open Font License: `text-*` (IBM Plex Sans), `read-*` (IBM Plex Serif), `num-*` (JetBrains Mono; `num-800` is only here, made the same way with the game's `tools/fonts.py`), all copied from the game's `vendor/fonts/`, and Almendra |
 
 ## Proposal (2026-12-15)
@@ -19,11 +19,11 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 - No "coming soon" page left alone for long: real content even at prototype stage.
 - Hard science fiction games (Terra Invicta) sell the realism in plain sentences: "a realistic simulation of Newtonian physics".
 
-**Sections** (round 2, after Vladimir's notes): top bar · hero (name, pitch, status chips, Write to us, Discord and YouTube as "soon", main screenshot, a line that the prototype looks plain for now) · four numbers · Built on real physics (Newtonian gravity, rocket fuel, the speed of light and the slower test light, with a moving Earth–Mars transfer diagram) · What you do (6 features) · Screenshots · Why Four Light-Hours (where the name comes from, light-delay calculator, light from the Sun to scale) · Roadmap (Done, Now, Next, Later) · Contact and fact sheet · credits.
+**Sections** (round 2, after Vladimir's notes): top bar · hero (name, pitch, status chips, Write to us, Discord and YouTube as "soon", main screenshot, a line that the prototype looks plain for now) · four numbers · Built on real physics (Newtonian gravity, rocket fuel, the speed of light and the slower test light, with a moving Earth–Mars transfer diagram) · What you do (9 features) · Screenshots · Why Four Light-Hours (where the name comes from, light-delay calculator, light from the Sun to scale) · Roadmap (Done, Now, Next, Later) · Contact and fact sheet · credits.
 
 **Tone:** the game's UI rules. Plain sentences and real numbers, no story or flavour text, no emoji, Phosphor icons (regular), JetBrains Mono for headings, Almendra only for world names, as in an atlas (Vladimir 2026-12-23), red only for the rival (it appears only inside the screenshots), nothing green or teal, en dashes. No mention that it runs in a browser, and no mention of other games that took a similar name (inspirations are fine: Vladimir 2026-12-19 asked for an Inspired by list).
 
-**Round 3 (Vladimir 2026-12-18):** a top notice that the site is vibe-coded by Claude and who made the game, with a Credits button; a Credits section at the bottom; an in-game picture on each of the six feature cards; new screenshots from 0.519; roadmap with M17 Real rockets done and M18 next. NASA background pictures dropped to keep the one beige look.
+**Round 3 (Vladimir 2026-12-18):** a top notice that the site is vibe-coded by Claude and who made the game, with a Credits button; a Credits section at the bottom; an in-game picture on each feature card; new screenshots from 0.519; roadmap with M17 Real rockets done and M18 next. NASA background pictures dropped to keep the one beige look.
 
 **Round 4 (Vladimir 2026-12-19):** progress to 0.551, new screenshots (new layout, booster units off: they are a retired test option), and a Milestones button group under the roadmap blocks: one button per milestone (Early … M17, Now, M18, M19, Fusion, M20) shows what went into it. Each milestone is an `<article class="ms" id="ms-…">` in `index.html`; site.js shows one at a time (M17 first), without JS all show. History comes from the game's CHANGELOG and ROADMAP.
 
@@ -32,6 +32,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 **Round 6 (Vladimir 2026-12-22):** progress to 0.620, all screenshots new, M18 rewritten as the Fission era, and the game's fonts: IBM Plex Serif for sentences, IBM Plex Sans for labels, buttons and names, JetBrains Mono for numbers with units, dates and versions (`<span class="num">`), Almendra for h1–h3 and worlds. The fonts are set once, as `--font-…` at the top of `style.css`. Numbers inside a running sentence stay in the serif.
 
 **Logo (Vladimir 2026-12-23):** an hourglass sign in the style of the ship signs in the first Alien film (three pieces above, one below). The name is his own setting in JetBrains Mono: FOUR in Regular, LIGHT-HOURS in ExtraBold and orange, level with the top and bottom of the hourglass. Drawn as shapes, inline in the top bar of `index.html`, so FOUR follows light and dark; phones show the icon alone. The logo's orange (`--orange`) means light and now: LIGHT-HOURS in the page title, the travelling light, the Now marks in the roadmap.
+
+**Round 7 (Vladimir 2026-12-23):** progress to 0.641, all screenshots new (two Routes, Earth up close), three more feature cards (Routes, Launch and landing, Ships from modules). No mention of the next engine era or later engines while that work is unfinished: Next is the rival and settler Routes, Later is combat and other stars. The pictures come from a copy of the build with the unfinished era controls hidden.
 
 **Decided (Vladimir 2026-12-15):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 
@@ -54,7 +56,7 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 ## Updating
 
 - New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
-- Version number: search `0.620` in `index.html` (chips, fact sheet, screenshot notes, footer).
+- Version number: search `0.641` in `index.html` (chips, fact sheet, screenshot notes, footer).
 - Ideas: the list under the milestones follows the game's `IDEAS.md`; take an idea off when it is picked for the roadmap.
 - New milestone: add a button in `.ms-bar` and an `<article class="ms">` with the same id; move the Now panel's content into it.
 - Icons: copy the `<path>` of a Phosphor regular icon into a new `<symbol id="i-name" viewBox="0 0 256 256">` in the sprite at the top of `index.html`, use it with `<svg class="i"><use href="#i-name"/></svg>`.
