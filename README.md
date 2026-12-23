@@ -54,7 +54,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Decided (Vladimir):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 
-**Still open:** a permanent Discord invite (the current one expires; it is in `index.html` twice, search `discord.gg`); the YouTube link when the channel exists (add a button at the top, replace the `card off` block); a press kit later needs a logo and a zip of screenshots.
+**Still open:** the YouTube link when the channel exists (add a button at the top, replace the `card off` block); a press kit later needs a logo and a zip of screenshots.
 
 ## Going live: Porkbun + GitHub Pages
 
