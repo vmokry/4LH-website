@@ -35,6 +35,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Round 7 (Vladimir 2026-12-23):** progress to 0.641, all screenshots new (two Routes, Earth up close), three more feature cards (Routes, Launch and landing, Ships from modules). No mention of the next engine era or later engines while that work is unfinished: Next is the rival and settler Routes, Later is combat and other stars. The pictures come from a copy of the build with the unfinished era controls hidden.
 
+**Round 8 (Vladimir 2026-12-23):** the four status blocks (Done, Now, Next, Later), the milestones and the Ideas list are one roadmap: one row of buttons in four groups, one panel below, opening on Now. New future steps: Visual style, Kickstarter and Team, all worded as exploring, with no dates.
+
 **Decided (Vladimir 2026-12-15):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 
 **Still open:** Discord and YouTube links when they exist (replace the two `btn soon` spans and the two `card off` blocks); a press kit later needs a logo and a zip of screenshots.
@@ -57,6 +59,6 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 
 - New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
 - Version number: search `0.641` in `index.html` (chips, fact sheet, screenshot notes, footer).
-- Ideas: the list under the milestones follows the game's `IDEAS.md`; take an idea off when it is picked for the roadmap.
-- New milestone: add a button in `.ms-bar` and an `<article class="ms">` with the same id; move the Now panel's content into it.
+- Ideas: the Ideas panel of the roadmap follows the game's `IDEAS.md`; take an idea off when it is picked for the roadmap.
+- New milestone: add a button to the Done group in `.ms-bar` and an `<article class="ms" id="ms-…">` with the same id; move the Now panel's content into it. A future step is the same in the Next or Later group.
 - Icons: copy the `<path>` of a Phosphor regular icon into a new `<symbol id="i-name" viewBox="0 0 256 256">` in the sprite at the top of `index.html`, use it with `<svg class="i"><use href="#i-name"/></svg>`.
