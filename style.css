@@ -236,6 +236,7 @@ body { overflow-anchor: none; }
 .notice { background: var(--navy); color: #f4efe4; font-size: 14px; }
 .notice-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
 .notice p { margin: 0; max-width: none; }
+.notice .btn { flex: none; }
 .small-btn { min-height: 36px; padding: 0 14px; font-size: 14px; background: transparent; color: #f4efe4; border-color: rgba(244, 239, 228, .5); white-space: nowrap; }
 .small-btn:hover { border-color: #f4efe4; }
 
