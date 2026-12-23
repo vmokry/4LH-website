@@ -237,6 +237,14 @@
     }, GO / 2);
   }
 
+  // one map, one switch: what you know / what is true
+  const knowGrid = document.querySelector('.know-grid'), knowBtns = [...document.querySelectorAll('[data-know]')];
+  document.documentElement.classList.add('js');
+  knowBtns.forEach((b) => b.addEventListener('click', () => {
+    knowGrid.classList.toggle('showtrue', b.dataset.know === '1');
+    knowBtns.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  }));
+
   // gallery: Previous / Next buttons and arrow keys scroll the native scroller
   const gal = $('gallery'), items = [...gal.children];
   const current = () => { const l = gal.scrollLeft; let best = 0; items.forEach((it, i) => { if (Math.abs(it.offsetLeft - gal.offsetLeft - l) < Math.abs(items[best].offsetLeft - gal.offsetLeft - l)) best = i; }); return best; };
