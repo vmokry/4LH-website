@@ -42,7 +42,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Round 10 (Vladimir):** Why Four Light-Hours has one control: a row per world on one time axis (order there, report back, both numbers), the orange light is the scrubber, one tap on a row picks the world. The world buttons and the separate Light delay box are gone.
 
-**Round 11 (Vladimir):** two new sections. "What you know, and what is true" is one map with one switch: the same moment as the player sees it and as it is. "The ships" shows the five hulls at one scale, inline SVG in the colours of the page; the speed beside each name is its Δv at true engine power. Eight feature cards in 4 + 4 with closer crops (Time as a control moved to the short list); on phones they are a row to swipe. "The look is plain" is said once, at the top. On phones the film comes right under the title. Discord is a real link; YouTube stays under Contact until the channel opens.
+**Round 11 (Vladimir):** two new sections. "What you know, and what is true" is one map with one switch: the same moment as the player sees it and as it is. "The ships" shows the five hulls at one scale, inline SVG in the colours of the page; the speed beside each name is its Δv at true engine power. Eight feature cards in 4 + 4 with closer crops (Time as a control moved to the short list); on phones they are a row to swipe. "The look is plain" is said once, at the top. On phones the film comes right under the title. Discord is a real link; YouTube is linked under Contact only, until the first video is up.
 
 **Milestones (Vladimir):** about 5 points each, never more than 7; only what matters to a player, no small changes such as fonts.
 
@@ -54,7 +54,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Decided (Vladimir):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 
-**Still open:** the YouTube link when the channel exists (add a button at the top, replace the `card off` block); a press kit later needs a logo and a zip of screenshots.
+**Still open:** a YouTube button at the top once the first video is up (then also change the line on the YouTube card); a press kit later needs a logo and a zip of screenshots.
 
 ## Going live: Porkbun + GitHub Pages
 
