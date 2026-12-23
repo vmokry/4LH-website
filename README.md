@@ -42,6 +42,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Round 10 (Vladimir):** Why Four Light-Hours has one control: a row per world on one time axis (order there, report back, both numbers), the orange light is the scrubber, one tap on a row picks the world. The world buttons and the separate Light delay box are gone.
 
+**Milestones (Vladimir):** about 5 points each, never more than 7; only what matters to a player, no small changes such as fonts.
+
 **Credits (Vladimir):** the site is no longer called vibe-coded or provisional; the top notice says how the game is made.
 
 **Decided (Vladimir):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
