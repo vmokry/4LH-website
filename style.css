@@ -215,7 +215,8 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .pillars p { font-size: 16px; margin: 0 0 .6em; }
 .pillars p:last-child { margin-bottom: 0; }
 
-/* roadmap */
+/* roadmap: site.js keeps the tapped button in place itself */
+body { overflow-anchor: none; }
 
 /* contact cards side by side with the fact sheet */
 .links { display: grid; gap: 12px; }
@@ -284,7 +285,8 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .tag.p { color: var(--muted); }
 @media (max-width: 900px) {
   .ms-bar { flex-direction: column; }
-  .ms-grp > div { gap: 6px; }
+  .ms-grp > div { gap: 8px; }
+  .ms-bar .ms-panels { margin: 4px 0 6px; }
   .ms-bar button, .ms-bar button:first-child, .ms-bar button:last-child { margin-left: 0; border-radius: 6px; }
   .ms { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }

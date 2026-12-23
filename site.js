@@ -228,16 +228,30 @@
 
   // roadmap steps: one panel at a time; without JS every panel shows
   const msBtns = [...document.querySelectorAll('.ms-bar button')];
-  const pickMs = (id, focus) => {
-    msBtns.forEach((b) => { const on = b.dataset.ms === id; b.setAttribute('aria-pressed', on); if (on && focus) b.focus(); });
-    document.querySelectorAll('.ms').forEach((a) => { a.hidden = a.id !== 'ms-' + id; });
+  const msPanels = document.querySelector('.ms-panels'), msHome = msPanels && msPanels.nextSibling, small = matchMedia('(max-width: 900px)');
+  // small screens: the panel opens right under the tapped group, so its text is in view; the tapped button stays where it is
+  const place = () => {
+    const b = msBtns.find((x) => x.getAttribute('aria-pressed') === 'true');
+    if (small.matches && b) b.closest('.ms-grp').after(msPanels);
+    else msHome.before(msPanels);
   };
+  const pickMs = (id, focus) => {
+    const btn = msBtns.find((b) => b.dataset.ms === id), y = btn.getBoundingClientRect().top;
+    msBtns.forEach((b) => { const on = b === btn; b.setAttribute('aria-pressed', on); if (on && focus) b.focus({ preventScroll: true }); });
+    document.querySelectorAll('.ms').forEach((a) => { a.hidden = a.id !== 'ms-' + id; });
+    place();
+    return btn.getBoundingClientRect().top - y;
+  };
+  const pickStay = (id, focus) => { const d = pickMs(id, focus); if (d) scrollBy({ top: d, behavior: 'instant' });
+    const hid = msPanels.getBoundingClientRect().top - innerHeight * 0.6;                       // enough of the panel in view to see that it opened
+    if (small.matches && hid > 0) scrollBy({ top: hid, behavior: reduce ? 'auto' : 'smooth' }); };
+  small.addEventListener('change', place);
   msBtns.forEach((b, i) => {
     b.setAttribute('aria-controls', 'ms-' + b.dataset.ms);
-    b.addEventListener('click', () => pickMs(b.dataset.ms));
+    b.addEventListener('click', () => pickStay(b.dataset.ms));
     b.addEventListener('keydown', (e) => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); pickMs(msBtns[(i + d + msBtns.length) % msBtns.length].dataset.ms, true); }
+      if (d) { e.preventDefault(); pickStay(msBtns[(i + d + msBtns.length) % msBtns.length].dataset.ms, true); }
     });
   });
   if (msBtns.length) pickMs('now');
