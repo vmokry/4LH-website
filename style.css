@@ -18,8 +18,8 @@
   --font-world: 'Almendra', Georgia, serif;
 }
 
-/* Colours from the game's Tuning table: paper ground, ink, navy interface, your side's blue, mineral gold, the logo's orange.
-   Orange means light and now: LIGHT-HOURS in the title, the travelling light, the Now marks. Large shapes and titles only, it is too pale for small text. Red is the rival's colour and stays in the screenshots only. */
+/* Colours from the game's Tuning table: paper ground, ink, navy interface, the logo's orange.
+   Orange means light and now: LIGHT-HOURS in the title, the travelling light, the Now marks. Large shapes and titles only, it is too pale for small text. The player's blue and the rival's red are sides in the game: they stay in the screenshots only. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ece5d5, #1b1916);
@@ -30,8 +30,6 @@
   --line: light-dark(#cfc5b0, #403a32);
   --navy: #1f3a6e;
   --link: light-dark(#1f3a6e, #9db8e8);
-  --blue: light-dark(#1f77a3, #5fa9d2);
-  --gold: #a2823c;
   --orange: light-dark(#c4661f, #d9772c);
 }
 :root[data-theme=light] { color-scheme: light; }
@@ -58,7 +56,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .scroll { overflow-x: auto; }
 .scroll a { flex: none; }
 .i { width: 20px; height: 20px; fill: currentColor; flex: none; }
-.i.big { width: 32px; height: 32px; color: var(--blue); }
+.i.big { width: 32px; height: 32px; color: var(--link); }
 .world { font-family: var(--font-world); }
 
 /* top bar */
@@ -90,7 +88,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .shot figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
 .zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); cursor: zoom-in; box-shadow: 0 10px 30px -18px rgba(40, 30, 15, .45); }
 .zoom img { display: block; width: 100%; height: auto; }
-.zoom:focus-visible, .btn:focus-visible, .nav-btn:focus-visible, .seg button:focus-visible, .top a:focus-visible, .card:focus-visible, .gallery:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.zoom:focus-visible, .btn:focus-visible, .nav-btn:focus-visible, .seg button:focus-visible, .top a:focus-visible, .card:focus-visible, .gallery:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
 /* numbers */
 .facts { background: var(--navy); color: #f4efe4; padding: 0; }
@@ -133,7 +131,7 @@ a.card:hover { border-color: var(--navy); }
 .strip { margin: 40px 0 0; }
 #strip { display: block; width: 100%; height: 160px; overflow: visible; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 6px; }
 #strip:focus { outline: none; }
-#strip:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; }
+#strip:focus-visible { outline: 3px solid var(--link); outline-offset: 6px; }
 .strip figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
 .strip figcaption > span > span { display: block; }
 .strip text { fill: var(--ink); font-size: 14px; }
@@ -162,7 +160,7 @@ a.card:hover { border-color: var(--navy); }
 .steps li::after { content: ""; position: absolute; left: 10px; top: 21px; bottom: 0; width: 2px; background: var(--line); }
 .steps li:last-child::after { display: none; }
 .steps li.done::before { background: var(--navy); border-color: var(--navy); }
-.steps li.now::before { border-color: var(--blue); background: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 25%, transparent); }
+.steps li.now::before { border-color: var(--orange); background: var(--orange); box-shadow: 0 0 0 4px color-mix(in srgb, var(--orange) 25%, transparent); }
 .steps b { display: block; }
 .steps span { font-size: 15px; color: var(--muted); }
 .facts-table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -206,11 +204,11 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .orbitfig figcaption b { display: block; color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
 .orbitfig text { fill: var(--ink); font: 15px var(--font-world); }
 .orbitfig .ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
-.orbitfig .xfer { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 7 6; }
-.orbitfig .flown { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+.orbitfig .xfer { fill: none; stroke: var(--link); stroke-width: 2; stroke-dasharray: 7 6; }
+.orbitfig .flown { fill: none; stroke: var(--link); stroke-width: 2.5; }
 .orbitfig .pl { fill: var(--ink); }
-.orbitfig .sun { fill: var(--gold); }
-.orbitfig .ship { fill: var(--blue); }
+.orbitfig .sun { fill: var(--orange); }
+.orbitfig .ship { fill: var(--link); }
 .pillars { display: grid; gap: 16px; }
 .pillars article { display: flex; gap: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
 .pillars h3 { font-size: 20px; }
@@ -224,7 +222,7 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .road article.now { border-top-color: var(--orange); }
 .road article.now h3 .i { color: var(--orange); }
 .road h3 { display: flex; align-items: center; gap: 8px; font-size: 20px; margin-bottom: 4px; }
-.road h3 .i { color: var(--blue); }
+.road h3 .i { color: var(--link); }
 .road .when { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
 .road ul { margin: 0; padding-left: 18px; font-size: 15px; }
 .road li { margin-bottom: 8px; }
@@ -252,12 +250,12 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .pic.fit { object-fit: contain; }
 .pics .txt { padding: 18px 22px 22px; }
 .pics h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
-.pics h3 .i { color: var(--blue); }
+.pics h3 .i { color: var(--link); }
 .also-h { margin: 36px 0 12px; }
 /* text columns, not a grid: a two-line item must not leave a gap beside it */
 .also { margin: 0; padding: 0; list-style: none; columns: 3 260px; column-gap: 32px; font-size: 15px; }
 .also li { padding: 0 0 8px 16px; position: relative; break-inside: avoid; }
-.also li::before { content: "·"; position: absolute; left: 2px; color: var(--blue); font-weight: 700; }
+.also li::before { content: "·"; position: absolute; left: 2px; color: var(--link); font-weight: 700; }
 
 /* credits */
 .credits { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; }
@@ -280,7 +278,7 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .ms-bar button.p { color: var(--muted); background: var(--bg); }
 .ms-bar button:hover { border-color: var(--navy); position: relative; }
 .ms-bar button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #f4efe4; position: relative; }
-.ms-bar button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; position: relative; z-index: 1; }
+.ms-bar button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; position: relative; z-index: 1; }
 .ms-panels { display: grid; gap: 16px; margin-bottom: 14px; }
 .ms { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
 .ms[hidden] { display: none; }
