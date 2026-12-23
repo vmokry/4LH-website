@@ -46,6 +46,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Next (Vladimir):** one loose group of 3–4 topics (Gameplay, Look and sound, Combat, Release), no Later group, no Kickstarter, nothing worded as planned or promised: being precise could backfire.
 
+**Also in the prototype (Vladimir):** 8 or 9 short points at most.
+
 **Credits (Vladimir):** the site is no longer called vibe-coded or provisional; the top notice says how the game is made.
 
 **Decided (Vladimir):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
