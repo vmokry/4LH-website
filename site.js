@@ -208,11 +208,11 @@
       + `<path class="mark" d="M${half} ${SY - 3} V${SY + BH + 8}"/><text class="l" x="${half - 1}" y="${SY + BH + 23}" text-anchor="middle">half the fuel burned</text>`;
     demo(svgB, RUN + HOLD + FILL, (sec) => {
       const on = sec < RUN, u = Math.max(0, (sec - RUN - HOLD) / FILL), f = on ? FULL * (1 - sec / RUN) : FULL * u;
-      const v = on ? gain(f) : u ? 0 : TOP, w = on ? 20 + 3 * Math.sin(sec * 9) : 0;
+      const v = on ? gain(f) : u ? 0 : TOP;
       $('fuel').setAttribute('width', (TW * f / FULL).toFixed(1));
       $('wt').setAttribute('width', (BW * (DRY + f) / WET).toFixed(1)); $('wtN').textContent = fmt(Math.round((DRY + f) / 5) * 5) + ' t';
       $('sp').setAttribute('width', (BW * v / TOP).toFixed(1)); $('spN').textContent = v.toFixed(1) + ' km/s';
-      $('flame').setAttribute('d', on ? `M27 52 Q${27 - w} 58 ${24 - w} 69 Q${27 - w} 80 27 86 Z` : '');
+      $('flame').setAttribute('d', on ? 'M25 53 L6 69 L25 85 Z' : '');
       const gone = 14 * (on ? way(sec) : way(RUN) + TOP * (Math.min(sec, RUN + HOLD) - RUN)), len = 1 + 3 * v;
       $('specks').setAttribute('d', SPECKS.map(([x, y]) => `M${(((x - gone) % 360) + 360) % 360} ${y}h${len.toFixed(1)}`).join('')); $('specks').style.opacity = u ? 0 : 1;
       read.innerHTML = on ? `Burning · <span class="num">${fmt(Math.round(f / 10) * 10)} t</span> of fuel left` : u ? 'A new full tank' : 'Tank empty · the ship keeps its speed';
@@ -232,7 +232,7 @@
       const min = out ? u * WAY : start ? WAY : back ? WAY + u * WAY : 2 * WAY, x = out ? XA + 36 + (XB - XA - 72) * u : XB - 36 - (XB - XA - 72) * u;
       const show = out || back; $('ball').style.opacity = show ? 1 : 0; $('ballT').textContent = out ? 'order' : back ? 'report' : '';
       $('ball').setAttribute('cx', x); $('ballT').setAttribute('x', x);
-      $('lFlame').setAttribute('d', out ? '' : `M${XB - 5} ${Y + 14} L${XB} ${Y + 23 + 2 * Math.sin(sec * 9)} L${XB + 5} ${Y + 14} Z`);
+      $('lFlame').setAttribute('d', out ? '' : `M${XB - 6} ${Y + 14} L${XB} ${Y + 24} L${XB + 6} ${Y + 14} Z`);
       read.innerHTML = `Minute <span class="num">${Math.floor(min)}</span> · ${out ? 'the order is on its way' : start ? 'the ship starts its engines' : back ? 'the report is on its way' : 'you see the engines start'}`;
     }, GO / 2);
   }
