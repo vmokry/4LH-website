@@ -199,6 +199,7 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .phys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .demo { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px 22px; }
 .demo svg { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: visible; }
+#burn { overflow: hidden; }
 .demo .read { font: 600 15px var(--font-text); margin: 10px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .demo h3 { font-size: 20px; }
 .demo p:not(.read) { font-size: 16px; margin: 0 0 .6em; }
@@ -216,6 +217,9 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 .demo .hull { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 .demo .box { fill: none; stroke: var(--ink); stroke-width: 1; }
 .demo .fuel { fill: color-mix(in srgb, var(--link) 30%, var(--card)); }
+.demo .gain { fill: var(--link); }
+.demo .mark { stroke: var(--ink); stroke-width: 1; fill: none; }
+.demo .speck { stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; opacity: .8; transition: opacity .5s; }
 .demo .beam { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 0 7; stroke-linecap: round; }
 
 /* roadmap: site.js keeps the tapped button in place itself */

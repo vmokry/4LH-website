@@ -37,7 +37,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Round 8 (Vladimir 2026-12-23):** the four status blocks (Done, Now, Next, Later), the milestones and the Ideas list are one roadmap: one row of buttons in four groups, one panel below, opening on Now. New future steps: Visual style, Kickstarter and Team, all worded as exploring, with no dates.
 
-**Round 9 (Vladimir 2026-12-23):** a slow silent film of the game map at the top (`img/loop.mp4`, still `img/loop.webp`, 25 s, 2 days a second, no camera moves: he wants it calm), and three columns under Built on real physics, each with a small moving diagram drawn in `site.js`: the transfer to Mars, a Colony Starship burning its tank (rocket equation with the game's numbers), an order and its report at light speed. They move only while on screen; the button on the film stops them all; with reduced motion they stand still.
+**Round 9 (Vladimir 2026-12-23):** a slow silent film of the game map at the top (`img/loop.mp4`, still `img/loop.webp`, 25 s, 2 days a second, no camera moves: he wants it calm), and three columns under Built on real physics, each with a small moving diagram drawn in `site.js`: the transfer to Mars, a Colony Starship burning its tank (weight bar down, speed bar up; rocket equation with the game’s numbers), an order and its report at light speed. They move only while on screen; the button on the film stops them all; with reduced motion they stand still.
 
 **Round 10 (Vladimir 2026-12-23):** Why Four Light-Hours has one control: a row per world on one time axis (order there, report back, both numbers), the orange light is the scrubber, one tap on a row picks the world. The world buttons and the separate Light delay box are gone.
 
