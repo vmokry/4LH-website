@@ -44,6 +44,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Milestones (Vladimir):** about 5 points each, never more than 7; only what matters to a player, no small changes such as fonts.
 
+**Next (Vladimir):** one loose group of 3–4 topics (Gameplay, Look and sound, Combat, Release), no Later group, no Kickstarter, nothing worded as planned or promised: being precise could backfire.
+
 **Credits (Vladimir):** the site is no longer called vibe-coded or provisional; the top notice says how the game is made.
 
 **Decided (Vladimir):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
@@ -69,5 +71,5 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 - New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
 - Version number: search `0.641` in `index.html` (chips, fact sheet, screenshot notes, footer).
 - Ideas: the Ideas panel of the roadmap follows the game's `IDEAS.md`; take an idea off when it is picked for the roadmap.
-- New milestone: add a button to the Done group in `.ms-bar` and an `<article class="ms" id="ms-…">` with the same id; move the Now panel's content into it. A future step is the same in the Next or Later group.
+- New milestone: add a button to the Done group in `.ms-bar` and an `<article class="ms" id="ms-…">` with the same id; move the Now panel's content into it. A future step is the same in the Next group.
 - Icons: copy the `<path>` of a Phosphor regular icon into a new `<symbol id="i-name" viewBox="0 0 256 256">` in the sprite at the top of `index.html`, use it with `<svg class="i"><use href="#i-name"/></svg>`.
