@@ -7,7 +7,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 | `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
 | `site.js` | Light-delay calculator, the light-from-the-Sun strip (drag, arrow keys, Play; linked both ways with the calculator), gallery arrows, screenshot viewer |
-| `img/` | Screenshots from prototype 0.620 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
+| `img/` | Screenshots from prototype 0.620 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews, `icon.svg` / `icon-32.png` / `icon-180.png` for browser tabs and the home screen |
 | `fonts/` | The game's four fonts, SIL Open Font License: `text-*` (IBM Plex Sans), `read-*` (IBM Plex Serif), `num-*` (JetBrains Mono), all copied from the game's `vendor/fonts/`, and Almendra |
 
 ## Proposal (2026-12-15)
@@ -30,6 +30,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 **Round 5 (Vladimir 2026-12-21):** progress to 0.600, new screenshots (two more: a Route, Saturn up close), the Now panel rewritten, and an Ideas list under the milestones, taken from the game's `IDEAS.md`.
 
 **Round 6 (Vladimir 2026-12-22):** progress to 0.620, all screenshots new, M18 rewritten as the Fission era, and the game's fonts: IBM Plex Serif for sentences, IBM Plex Sans for labels, buttons and names, JetBrains Mono for numbers with units, dates and versions (`<span class="num">`), Almendra for h1–h3 and worlds. The fonts are set once, as `--font-…` at the top of `style.css`. Numbers inside a running sentence stay in the serif.
+
+**Logo (Vladimir 2026-12-23, provisional):** an hourglass sign in the style of the ship signs in the first Alien film (three pieces above, one below), with the name in Inter Black drawn as shapes. Inline in the top bar of `index.html`, so the name follows light and dark; phones show the icon alone.
 
 **Decided (Vladimir 2026-12-15):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 
