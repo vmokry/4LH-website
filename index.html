@@ -177,23 +177,13 @@
     <div class="wrap">
       <h2>Why Four Light-Hours</h2>
       <div class="cols">
-        <div>
-          <p>Neptune, the farthest planet, is about 30 AU from the Sun: light needs a little over four hours to get there. In the game an order to a ship out there takes those four hours to arrive, and its report takes four more to come back.</p>
-          <p>That delay is what the game is about, so it became the name. Short tag: 4LH.</p>
-        </div>
-        <div class="calc">
-          <h3>Light delay from Earth</h3>
-          <div class="seg" id="worlds" role="group" aria-label="World"></div>
-          <div class="out" aria-live="polite">
-            <div><span>One way</span><b id="oneWay"></b></div>
-            <div><span>Order and report</span><b id="round"></b></div>
-          </div>
-          <p class="small" id="calcNote">Range from the closest to the farthest point of average orbits.</p>
-        </div>
+        <p>Neptune, the farthest planet, is about 30 AU away: light needs a little over four hours to get there. In the game an order to a ship out there takes those four hours to arrive, and its report takes four more to come back.</p>
+        <p>That delay is what the game is about, so it became the name. Short tag: 4LH.</p>
       </div>
       <figure class="strip">
-        <svg id="strip" tabindex="0" role="slider" aria-label="Light from the Sun, click a world or drag to move it" aria-valuemin="0" aria-valuemax="270" aria-valuenow="0"></svg>
-        <figcaption><button type="button" class="nav-btn" id="play" aria-label="Pause the light"><svg class="i"><use href="#i-pause"/></svg></button><span><span id="clock">Light from the Sun</span><span class="small">Click a world, or drag the light.</span></span></figcaption>
+        <svg id="strip" tabindex="0" role="slider" aria-label="Time since an order left Earth" aria-valuemin="0" aria-valuemax="510" aria-valuenow="0"></svg>
+        <figcaption><button type="button" class="nav-btn" id="play" aria-label="Pause the light"><svg class="i"><use href="#i-pause"/></svg></button><span><span id="clock">An order leaves Earth</span><span class="small">Drag the light, or pick a world.</span></span></figcaption>
+        <p class="small">Average distances from Earth. The planets move: Mars is 3 to 22 minutes away, one way.</p>
       </figure>
     </div>
   </section>

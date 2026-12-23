@@ -40,9 +40,9 @@ html { scroll-padding-top: 72px; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-read); font-synthesis: none; overflow-x: clip; }
 a { color: var(--link); }
 /* labels, buttons, names */
-nav, .btn, .chips, .facts span, .out span, .strip figcaption, .strip text, .when, .tag, .facts-table, .credits, .insp, .links .card p:not(.small), .foot { font-family: var(--font-text); }
+nav, .btn, .chips, .facts span, .strip figcaption, .strip text, .when, .tag, .facts-table, .credits, .insp, .links .card p:not(.small), .foot { font-family: var(--font-text); }
 /* numbers with units, dates, versions */
-.num, .facts b, .out b, .strip .t, #clock .num, .read .num { font-family: var(--font-num); word-spacing: -.25em; }
+.num, .facts b, .strip .t, #clock .num, .read .num { font-family: var(--font-num); word-spacing: -.25em; }
 #orbitRead .num:first-child { display: inline-block; min-width: 3ch; text-align: right; }
 /* JetBrains Mono is wide (every letter 0.6 of the size), so the headings run smaller than another font would need */
 h1, h2, h3, h4 { font-family: var(--font-num); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5em; }
@@ -92,7 +92,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .shot figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
 .zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); cursor: zoom-in; box-shadow: 0 10px 30px -18px rgba(40, 30, 15, .45); }
 .zoom img { display: block; width: 100%; height: auto; }
-.zoom:focus-visible, .btn:focus-visible, .nav-btn:focus-visible, .seg button:focus-visible, .top a:focus-visible, .card:focus-visible, .gallery:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.zoom:focus-visible, .btn:focus-visible, .nav-btn:focus-visible, .top a:focus-visible, .card:focus-visible, .gallery:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
 /* numbers */
 .facts { background: var(--navy); color: #f4efe4; padding: 0; }
@@ -124,38 +124,33 @@ a.card:hover { border-color: var(--navy); }
 
 /* name */
 #name p:not(.small) { font-size: 17px; }
-.calc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
-.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.seg button { font: 16px var(--font-world); min-height: 44px; padding: 0 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; cursor: pointer; }
-.seg button[aria-pressed=true] { border-color: var(--navy); background: var(--navy); color: #f4efe4; }
-.out { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
-.out span { display: block; font-size: 14px; color: var(--muted); }
-.out b { font-weight: 600; font-size: clamp(18px, 2vw, 24px); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.calc .small { margin: 0; }
-.strip { margin: 40px 0 0; }
-#strip { display: block; width: 100%; height: 160px; overflow: visible; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 6px; }
+.strip { margin: 32px 0 0; }
+#strip { display: block; width: 100%; height: 406px; overflow: visible; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 6px; }
 #strip:focus { outline: none; }
-#strip:focus-visible { outline: 3px solid var(--link); outline-offset: 6px; }
-.strip figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
+#strip:focus-visible { outline: 3px solid var(--link); outline-offset: 12px; }
+.strip figcaption { font-size: 15px; color: var(--muted); margin: 16px 0 12px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
 .strip figcaption > span > span { display: block; }
-.strip text { fill: var(--ink); font-size: 14px; }
-.strip .w { font-family: var(--font-world); font-size: 16px; }
-.strip .t { fill: var(--muted); font-size: 12px; }
-.strip .axis { stroke: var(--line); stroke-width: 2; }
+#clock { color: var(--ink); }
+/* two colours only: orange is the light, ink is everything else */
+.strip text { fill: var(--muted); font-size: 13px; }
+.strip .w { font-family: var(--font-world); font-size: 18px; fill: var(--ink); }
+.strip .t { font-size: 13px; font-variant-numeric: tabular-nums; }
+.strip .axis { stroke: var(--muted); stroke-width: 2; }
 .strip .tick { stroke: var(--line); }
+.strip .go { stroke: var(--muted); stroke-width: 3; }
+.strip .ret { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 0 7; stroke-linecap: round; }
+.strip .lit { stroke: var(--orange); }
 .strip .orbit { fill: var(--ink); }
-.strip .sun { fill: var(--orange); }
-.strip .beam { stroke: var(--orange); stroke-width: 3; stroke-linecap: round; }
-#strip[style*=height] .axis { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; opacity: .35; }
-.strip .front { fill: var(--orange); stroke: var(--card); stroke-width: 2; }
-/* two colours only: orange is the light, ink is everything else. The picked world is bold, with a ring */
-.strip .w .on, .strip .w.on { font-weight: 700; }
-.strip .t.on { fill: var(--ink); }
-.strip .orbit.on { stroke: var(--ink); stroke-opacity: .25; stroke-width: 10; paint-order: stroke; }
+.strip .beam { stroke: var(--orange); stroke-width: 2; }
+.strip .front { fill: var(--orange); stroke: var(--card); stroke-width: 2; cursor: ew-resize; }
+.strip .row text { stroke: var(--band); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+.strip .row.on text { stroke: none; }
 .strip .hit { fill: transparent; }
-#strip.over { cursor: pointer; }
-.strip .hov { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.strip .brk { stroke: var(--muted); fill: none; }
+#name .cols { row-gap: 0; }
+@media (hover: hover) { .strip .row:hover .hit { fill: color-mix(in srgb, var(--card) 45%, transparent); } }
+.strip .row.on .hit { fill: color-mix(in srgb, var(--card) 80%, transparent); }
+.strip .row.on .w { font-weight: 700; }
+.strip .got .there, .strip .done .back { fill: var(--ink); }
 
 /* status */
 .steps { list-style: none; padding: 0; margin: 0 0 12px; }
