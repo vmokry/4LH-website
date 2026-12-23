@@ -23,6 +23,7 @@
   seg.innerHTML = WORLDS.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="false">${w.n}</button>`).join('');
   // the world picked above, lit on the strip below (the Moon shares Earth's place there)
   const homeOf = (n) => (n === 'Moon' ? 'Earth' : n);
+  const calcOf = (n) => WORLDS.findIndex((w) => homeOf(w.n) === n);   // the way back: Earth on the strip = the Moon's delay above
   let picked = '';
   const pick = (i) => {
     const w = WORLDS[i], [lo, hi] = range(w);
@@ -50,13 +51,13 @@
       svg.style.height = (ROWS.length * H + 44) + 'px';
       ROWS.forEach((p, i) => {
         const y = 14 + i * H, s = p.a * AU_S;
-        h += `<text class="w" data-n="${p.n}" x="0" y="${y + 5}">${p.n}</text><line class="axis" x1="${L}" y1="${y}" x2="${x(s)}" y2="${y}"/><circle class="orbit" data-n="${p.n}" cx="${x(s)}" cy="${y}" r="4"/><text class="t" data-n="${p.n}" x="${x(s) + 8}" y="${y + 4}">${fmt(s)}</text>`;
+        h += `<rect class="hit" data-n="${p.n}" x="0" y="${y - H / 2}" width="${W}" height="${H}"/><text class="w" data-n="${p.n}" x="0" y="${y + 5}">${p.n}</text><line class="axis" x1="${L}" y1="${y}" x2="${x(s)}" y2="${y}"/><circle class="orbit" data-n="${p.n}" cx="${x(s)}" cy="${y}" r="4"/><text class="t" data-n="${p.n}" x="${x(s) + 8}" y="${y + 4}">${fmt(s)}</text>`;
       });
       const yb = 14 + ROWS.length * H;
       for (let k = 0; k <= 4; k++) h += `<text class="t" x="${x(k * 3600)}" y="${yb + 16}" text-anchor="middle">${k} h</text>`;
       h += `<line class="beam" id="beam" x1="${L}" y1="2" x2="${L}" y2="${yb - 8}"/><circle class="front" id="front" cx="${L}" cy="${yb - 8}" r="8"/>`;
       svg.innerHTML = h;
-      geo = { x, L, R, v: true }; mark(); showLight();
+      geo = { x, L, R, v: true, Y: -99 }; mark(); showLight();
       return;
     }
     svg.style.height = '';
@@ -69,7 +70,7 @@
     for (const p of PLANETS) {
       const s = p.a * AU_S, px = x(s), end = p.n === 'Neptune' ? 'end' : 'middle';
       h += `<circle class="orbit" data-n="${p.n}" cx="${px}" cy="${Y}" r="${p.a > 2 ? (p.a > 4 ? 5 : 4) : 3}"/>`;
-      if (p.a > 2) h += `<text class="w" data-n="${p.n}" x="${px}" y="${Y - 34}" text-anchor="${end}">${p.n}</text><text class="t" data-n="${p.n}" x="${px}" y="${Y - 16}" text-anchor="${end}">${fmt(s)}</text>`;
+      if (p.a > 2) h += `<rect class="hit" data-n="${p.n}" x="${end === 'end' ? px - 74 : px - 37}" y="${Y - 52}" width="${end === 'end' ? 90 : 74}" height="66"/><text class="w" data-n="${p.n}" x="${px}" y="${Y - 34}" text-anchor="${end}">${p.n}</text><text class="t" data-n="${p.n}" x="${px}" y="${Y - 16}" text-anchor="${end}">${fmt(s)}</text>`;
     }
     // the four inner planets share 13 minutes: one bracket, one label
     const x0 = x(0.387 * AU_S), x1 = x(1.524 * AU_S);
@@ -77,7 +78,7 @@
     h += `<text class="w" x="${x0}" y="${Y - 78}">${PLANETS.slice(0, 4).map((p) => `<tspan data-n="${p.n}">${p.n}</tspan>`).join(', ')}</text><text class="t" x="${x0}" y="${Y - 60}">3 to 13 min</text>`;
     h += `<circle class="front" id="front" cx="${L}" cy="${Y}" r="8"/>`;
     svg.innerHTML = h;
-    geo = { x, L, R }; mark(); showLight();
+    geo = { x, L, R, Y }; mark(); showLight();
   };
   const mark = () => { for (const e of svg.querySelectorAll('[data-n]')) e.classList.toggle('on', e.dataset.n === picked); };
 
@@ -120,17 +121,39 @@
   const scrub = (to) => {
     setPlaying(false); glide = null;
     sec = Math.max(0, Math.min(MAX, to)); showLight();
-    const here = PLANETS.find((p) => Math.abs(p.a * AU_S - sec) < 1), i = here ? WORLDS.findIndex((w) => w.n === here.n) : -1;
+    const here = PLANETS.find((p) => Math.abs(p.a * AU_S - sec) < 1), i = here ? calcOf(here.n) : -1;
     if (i >= 0 && picked !== here.n) pick(i);
   };
   const scrubTo = (clientX) => {
     const px = clientX - svg.getBoundingClientRect().left, near = PLANETS.reduce((a, p) => (Math.abs(geo.x(p.a * AU_S) - px) < Math.abs(geo.x(a.a * AU_S) - px) ? p : a));
-    scrub(Math.abs(geo.x(near.a * AU_S) - px) <= 5 ? near.a * AU_S : (px - geo.L) / (geo.R - geo.L) * MAX);
+    scrub(Math.abs(geo.x(near.a * AU_S) - px) <= 8 ? near.a * AU_S : (px - geo.L) / (geo.R - geo.L) * MAX);
   };
-  let held = false;
-  svg.addEventListener('pointerdown', (e) => { if (e.button) return; held = true; svg.setPointerCapture(e.pointerId); scrubTo(e.clientX); });
-  svg.addEventListener('pointermove', (e) => { if (held) scrubTo(e.clientX); });
-  for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { held = false; });
+  // A click on a world (its dot, name or time; on phones its whole row) sends the light there; a press that moves drags the light
+  const worldAt = (e) => {
+    const box = svg.getBoundingClientRect(), px = e.clientX - box.left, off = (p) => Math.abs(geo.x(p.a * AU_S) - px);
+    if (Math.abs(e.clientY - box.top - geo.Y) <= 14) { const near = PLANETS.reduce((a, p) => (off(p) < off(a) ? p : a)); if (off(near) <= 14) return near.n; }
+    const el = e.target.closest('[data-n]');
+    return el ? el.dataset.n : '';
+  };
+  const hover = (n) => { svg.classList.toggle('over', !!n); for (const el of svg.querySelectorAll('.w[data-n], .w [data-n]')) el.classList.toggle('hov', el.dataset.n === n); };
+  let press = null;
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    press = { x: e.clientX, n: worldAt(e), drag: false };
+    svg.setPointerCapture(e.pointerId);
+    if (!press.n) { press.drag = true; scrubTo(e.clientX); }
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!press) { if (e.pointerType === 'mouse') hover(worldAt(e)); return; }
+    if (!press.drag && Math.abs(e.clientX - press.x) > 4) { press.drag = true; hover(''); }
+    if (press.drag) scrubTo(e.clientX);
+  });
+  svg.addEventListener('pointerup', () => {
+    if (press && !press.drag) { pick(calcOf(press.n)); glideTo(press.n); }
+    press = null;
+  });
+  svg.addEventListener('pointercancel', () => { press = null; });
+  svg.addEventListener('pointerleave', () => hover(''));
   svg.addEventListener('keydown', (e) => {
     const step = { ArrowRight: 300, ArrowUp: 300, ArrowLeft: -300, ArrowDown: -300, PageUp: 1800, PageDown: -1800 }[e.key];
     if (step) scrub(sec + step); else if (e.key === 'Home') scrub(0); else if (e.key === 'End') scrub(MAX); else return;
