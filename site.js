@@ -167,6 +167,38 @@
   new ResizeObserver(draw).observe(svg);
   requestAnimationFrame(tick);
 
+  // The small diagrams share one clock: each repeats every `len` seconds, moves only while it is on screen and stops with
+  // the page's Pause button; with reduced motion it stands still at second `still`.
+  let motion = !reduce;
+  const demos = [];
+  const demo = (svg, len, draw, still) => {
+    const d = { len, draw, t: still, seen: false }; demos.push(d); draw(motion ? d.t = 0 : still);
+    new IntersectionObserver((es) => { d.seen = es[es.length - 1].isIntersecting; }).observe(svg);
+  };
+  {
+    let last = 0;
+    const loop = (now) => {
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (motion) for (const d of demos) if (d.seen) { d.t = (d.t + dt) % d.len; d.draw(d.t); }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  // the slow map film at the top: plays by itself, only while on screen; its button stops the diagrams too
+  {
+    const film = $('loop'), btn = $('motion');
+    let seen = false;
+    const sync = () => {
+      if (motion && seen) film.play().catch(() => {}); else film.pause();
+      btn.setAttribute('aria-label', motion ? 'Pause the moving pictures' : 'Play the moving pictures');
+      btn.querySelector('use').setAttribute('href', motion ? '#i-pause' : '#i-play');
+    };
+    btn.addEventListener('click', () => { motion = !motion; sync(); });
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }).observe(film);
+    sync();
+  }
+
   // Earth -> Mars on the cheapest transfer (Hohmann). Kepler's equation gives the ship's true speed
   // along the ellipse; Earth and Mars move at their real rates. Units: AU and years, GM of the Sun = 4π².
   {
@@ -183,27 +215,66 @@
     let S = 0, C = 0;
     const P = (r, a) => [C + S * r * Math.cos(a), C - S * r * Math.sin(a)];
     const frame = (t) => {
-      const W = osvg.clientWidth || 400; S = W / 2 / 1.66; C = W / 2;
-      osvg.setAttribute('viewBox', `0 0 ${W} ${W}`);
+      S = 88; C = 0;
+      osvg.setAttribute('viewBox', '-200 -150 400 300');
       const s = at(t), [sx, sy] = P(s.r, s.nu), e = 2 * Math.PI * t, m = LEAD + 2 * Math.PI * t / 1.881;
-      const [ex, ey] = P(RE, e), [mx, my] = P(RM, m);
+      const [ex, ey] = P(RE, e), [mx, my] = P(RM, m), [tx, ty] = P(RE - 0.32, e);
       let path = '', flown = '';
       for (let k = 0; k <= 60; k++) { const q = at(HALF * k / 60), [x, y] = P(q.r, q.nu); path += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); if (HALF * k / 60 <= t) flown += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
       flown += `L${sx.toFixed(1)} ${sy.toFixed(1)}`;
       osvg.innerHTML = `<circle class="ring" cx="${C}" cy="${C}" r="${S * RE}"/><circle class="ring" cx="${C}" cy="${C}" r="${S * RM}"/>`
         + `<path class="xfer" d="${path}"/><path class="flown" d="${flown}"/>`
         + `<circle class="sun" cx="${C}" cy="${C}" r="9"/><text x="${C + 13}" y="${C + 5}">Sun</text>`
-        + `<circle class="pl" cx="${ex}" cy="${ey}" r="6"/><text x="${ex + 10}" y="${ey - 8}">Earth</text>`
+        + `<circle class="pl" cx="${ex}" cy="${ey}" r="6"/><text x="${tx}" y="${ty + 5}" text-anchor="middle">Earth</text>`
         + `<circle class="pl" cx="${mx}" cy="${my}" r="5"/><text x="${mx + 10}" y="${my - 8}">Mars</text>`
         + `<circle class="ship" cx="${sx}" cy="${sy}" r="5"/>`;
-      read.innerHTML = `Day <span class="num">${Math.round(Math.min(t, HALF) * 365.25)}</span> · <span class="num">${s.r.toFixed(2)} AU</span> from the Sun · <span class="num">${s.v.toFixed(1)} km/s</span>`;
+      read.innerHTML = `Day <span class="num">${Math.round(Math.min(t, HALF) * 365.25)}</span> · <span class="num">${s.r.toFixed(2)} AU</span> · <span class="num">${s.v.toFixed(1)} km/s</span>`;
     };
-    const RUN = 7, REST = 1.6;                                          // seconds on screen for the trip, pause at Mars
-    if (reduce) frame(HALF / 2);
-    else {
-      const loop = (now) => { const u = (now / 1000) % (RUN + REST); frame(Math.min(u / RUN, 1) * HALF); requestAnimationFrame(loop); };
-      requestAnimationFrame(loop);
-    }
+    const RUN = 14, REST = 3;                                          // seconds on screen for the trip, pause at Mars
+    demo(osvg, RUN + REST, (sec) => frame(Math.min(sec / RUN, 1) * HALF), RUN / 2);
+  }
+
+  // A Colony Starship burning its tank, with the game's numbers: 145 t without fuel, 1,920 t of fuel, exhaust 3.727 km/s.
+  // The curve is the rocket equation: the speed still to gain against the fuel left.
+  {
+    const DRY = 145, FULL = 1920, VE = 3.727, dv = (f) => VE * Math.log((DRY + f) / DRY), TOP = dv(FULL);
+    const HULL = 'M51 40 H284 Q288 40 291 43 L318 66 Q321 69 318 72 L291 95 Q288 98 284 98 H51 Q42 98 42 89 V79 L28 91 V47 L42 59 V49 Q42 40 51 40 Z';
+    const X0 = 47, TW = 186, PX = 66, PW = 266, PY = 262, PH = 118;     // the tank box, the curve's box
+    const gx = (f) => PX + PW * (1 - f / FULL), gy = (v) => PY - PH * v / TOP, fmt = (n) => n.toLocaleString('en-US');
+    let curve = ''; for (let k = 0; k <= 60; k++) { const f = FULL * (1 - k / 60); curve += (k ? 'L' : 'M') + gx(f).toFixed(1) + ' ' + gy(dv(f)).toFixed(1); }
+    const svgB = $('burn'), read = $('burnRead'); svgB.setAttribute('viewBox', '0 0 360 290');
+    svgB.innerHTML = `<path class="flame" id="flame" d=""/><path class="hull" d="${HULL}"/><rect class="fuel" id="fuel" x="${X0}" y="45" height="48"/><rect class="box" x="${X0}" y="45" width="${TW}" height="48" rx="4"/><rect class="box" x="237" y="45" width="47" height="48" rx="4"/>`
+      + `<text class="n" id="tankN" x="${X0 + TW / 2}" y="74" text-anchor="middle"></text><text class="n" x="260" y="66" text-anchor="middle">100</text><text class="l" x="260" y="82" text-anchor="middle">people</text>`
+      + `<path class="axis" d="M${PX} ${PY - PH} V${PY} H${PX + PW}"/><path class="xfer" d="${curve}"/><path class="flown" id="burnt"/><circle class="ship" id="dot" r="5"/>`
+      + `<text class="n" x="${PX - 8}" y="${PY - PH + 5}" text-anchor="end">9.9</text><text class="l" x="${PX - 8}" y="${PY - PH + 21}" text-anchor="end">km/s</text><text class="n" x="${PX - 8}" y="${PY + 4}" text-anchor="end">0</text>`
+      + `<text class="l" x="${PX}" y="${PY + 20}">full tank</text><text class="l" x="${PX + PW}" y="${PY + 20}" text-anchor="end">empty</text>`;
+    const RUN = 14, HOLD = 2, FILL = 2;
+    demo(svgB, RUN + HOLD + FILL, (sec) => {
+      const on = sec < RUN, f = on ? FULL * (1 - sec / RUN) : FULL * Math.max(0, (sec - RUN - HOLD) / FILL), v = dv(f), w = on ? 20 + 3 * Math.sin(sec * 9) : 0;
+      $('fuel').setAttribute('width', (TW * f / FULL).toFixed(1)); $('tankN').textContent = fmt(Math.round(f / 10) * 10) + ' t';
+      $('flame').setAttribute('d', on ? `M27 52 Q${27 - w} 58 ${24 - w} 69 Q${27 - w} 80 27 86 Z` : '');
+      let p = ''; for (let k = 0; k <= 60; k++) { const q = FULL + (f - FULL) * k / 60; p += (k ? 'L' : 'M') + gx(q).toFixed(1) + ' ' + gy(dv(q)).toFixed(1); }
+      $('burnt').setAttribute('d', p); $('dot').setAttribute('cx', gx(f)); $('dot').setAttribute('cy', gy(v));
+      read.innerHTML = `${on ? 'Burning' : f ? 'Refuelling' : 'Empty'} · <span class="num">${v.toFixed(1)} km/s</span> left · ship <span class="num">${fmt(Math.round((DRY + f) / 10) * 10)} t</span>`;
+    }, RUN / 2);
+  }
+
+  // An order to a ship at Mars and its report, 12 light-minutes each way (Mars at 1.44 AU from Earth)
+  {
+    const svgL = $('light'), read = $('lightRead'), XA = 52, XB = 308, Y = 128, WAY = 12; svgL.setAttribute('viewBox', '0 0 360 270');
+    const icon = (id, x, y, s, c) => `<svg x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" viewBox="0 0 256 256" class="${c}"><use href="#i-${id}"/></svg>`;
+    svgL.innerHTML = `<path class="beam" d="M${XA + 34} ${Y} H${XB - 34}"/><circle class="ring" cx="${XA}" cy="${Y}" r="28"/><circle class="ring" cx="${XB}" cy="${Y}" r="28"/>${icon('buildings', XA, Y, 30, 'icon')}<path class="flame" id="lFlame" d=""/><g id="lShip">${icon('rocket', XB, Y, 30, 'icon')}</g>`
+      + `<text x="${XA}" y="${Y + 52}" text-anchor="middle">Earth</text><text x="${XB}" y="${Y + 52}" text-anchor="middle">Mars</text><circle class="ball" id="ball" r="7" cy="${Y}"/><text class="l" id="ballT" y="${Y - 18}" text-anchor="middle"></text>`
+      + `<text class="n" x="180" y="${Y + 52}" text-anchor="middle">12 light-minutes</text>`;
+    const GO = 7, WAIT = 1.5, STEP = 2 * GO + 2 * WAIT;                  // seconds: the order, the engine start, the report, the answer
+    demo(svgL, STEP, (sec) => {
+      const out = sec < GO, start = !out && sec < GO + WAIT, back = !out && !start && sec < 2 * GO + WAIT, u = out ? sec / GO : back ? (sec - GO - WAIT) / GO : start ? 1 : 0;
+      const min = out ? u * WAY : start ? WAY : back ? WAY + u * WAY : 2 * WAY, x = out ? XA + 36 + (XB - XA - 72) * u : XB - 36 - (XB - XA - 72) * u;
+      const show = out || back; $('ball').style.opacity = show ? 1 : 0; $('ballT').textContent = out ? 'order' : back ? 'report' : '';
+      $('ball').setAttribute('cx', x); $('ballT').setAttribute('x', x);
+      $('lFlame').setAttribute('d', out ? '' : `M${XB - 5} ${Y + 14} L${XB} ${Y + 23 + 2 * Math.sin(sec * 9)} L${XB + 5} ${Y + 14} Z`);
+      read.innerHTML = `Minute <span class="num">${Math.floor(min)}</span> · ${out ? 'the order is on its way' : start ? 'the ship starts its engines' : back ? 'the report is on its way' : 'you see the engines start'}`;
+    }, GO / 2);
   }
 
   // gallery: Previous / Next buttons and arrow keys scroll the native scroller

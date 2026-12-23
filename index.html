@@ -61,8 +61,8 @@
         <p class="small">An early prototype: the look is plain for now, because the work so far went into the physics and the rules.</p>
       </div>
       <figure class="shot hero-shot">
-        <button class="zoom" data-shot="0" aria-label="Open screenshot: a race in its first year"><img src="img/race.webp" width="2400" height="1350" alt="The game map in November 2027: a Route drawn as a wide band from Eros to Earth, more ships on a second Route near Mars, blue planned paths, and red rival tracks."></button>
-        <figcaption>First year of a Long race. The wide band is a Route: three Mules bring mineral from Eros to Earth. Blue: your ships and planned paths. Red: the rival, with one ship last seen on its way out and drawn where it probably is now.</figcaption>
+        <div class="loop"><video id="loop" src="img/loop.mp4" poster="img/loop.webp" width="1440" height="810" muted loop playsinline preload="metadata" aria-label="The game map, moving slowly: planets turn around the Sun while blue player ships and red rival ships fly between them on their planned paths."></video><button type="button" class="nav-btn" id="motion" aria-label="Pause the moving pictures"><svg class="i"><use href="#i-pause"/></svg></button></div>
+        <figcaption>The game map, two days a second. Blue: your ships and planned paths. Red: the rival. The wide bands are Routes that carry mineral.</figcaption>
       </figure>
     </div>
   </section>
@@ -81,15 +81,27 @@
       <h2>Built on real physics</h2>
       <p class="intro">The rules come from physics, not from game balance. What would be hard for a real space programme is hard here too, and the same tricks work.</p>
       <div class="phys">
-        <figure class="orbitfig">
+        <article class="demo">
           <svg id="orbit" role="img" aria-label="Animated diagram: a ship flies the cheapest transfer orbit from Earth to Mars in 259 days, faster near the Sun and slower far from it."></svg>
-          <figcaption><b id="orbitRead">Day 0</b><span>Earth to Mars on the cheapest transfer: 259 days, leaving when Mars is 44° ahead of Earth. The ship is fastest near the Sun and slows as it climbs.</span></figcaption>
-        </figure>
-        <div class="pillars">
-          <article><svg class="i big"><use href="#i-planet"/></svg><div><h3>Newtonian gravity</h3><p>Ships fly in the gravity of the Sun, every planet and every moon. Launch windows, transfer orbits, gravity assists, the Oberth effect, parking orbits and Lagrange points are real tools.</p></div></article>
-          <article><svg class="i big"><use href="#i-gas-pump"/></svg><div><h3>Rocket fuel</h3><p>Every ship carries real propellant mass. Its own dry mass, engines and tank set how much it can change its speed, by the rocket equation, and a ship lifts off only when its thrust beats its weight. Lifting off a planet with air costs far more than leaving a small moon. A full tank reaches a neighbouring planet; the outer system needs refuelling stops, stations and tankers, because fuel only gets to orbit if a ship carries it up.</p></div></article>
-          <article><svg class="i big"><use href="#i-broadcast"/></svg><div><h3>The speed of light</h3><p>Orders, reports and sensor contacts all travel at 299,792 km/s. A ship at Mars hears you 3 to 22 minutes later, a ship at Neptune about 4 hours later, and you see everything as it was, not as it is.</p><p class="small">For testing, light can also be slowed to 1&nbsp;% or 0.1&nbsp;% of its speed. The delays then feel like the much longer distances planned for later, such as trips to other stars.</p></div></article>
-        </div>
+          <p class="read" id="orbitRead">Day 0</p>
+          <h3>Newtonian gravity</h3>
+          <p>Ships fly in the gravity of the Sun, every planet and every moon. This is the cheapest way to Mars: 259 days, leaving when Mars is 44° ahead of Earth. The ship is fastest near the Sun and slows as it climbs.</p>
+          <p>Launch windows, gravity assists, the Oberth effect, parking orbits and Lagrange points are real tools.</p>
+        </article>
+        <article class="demo">
+          <svg id="burn" role="img" aria-label="Animated diagram: a Colony Starship burns its fuel. The curve below shows how much speed it can still gain: the first half of the tank gives 2.3 km/s, the second half 7.6 km/s."></svg>
+          <p class="read" id="burnRead">Fuel 1,920 t</p>
+          <h3>Rocket fuel</h3>
+          <p>Every ship carries the weight of its fuel. A full Colony Starship can change its speed by 9.9 km/s, but the first half of the tank gives only 2.3 of that, because the engines also push the second half.</p>
+          <p>Leaving a planet with air costs most of a tank. After that a ship needs a fuel stop, or a tanker that waits in orbit.</p>
+        </article>
+        <article class="demo">
+          <svg id="light" role="img" aria-label="Animated diagram: an order travels from Earth to a ship at Mars for 12 minutes, the ship starts its engines, and its report travels 12 minutes back."></svg>
+          <p class="read" id="lightRead">Minute 0</p>
+          <h3>The speed of light</h3>
+          <p>Orders, reports and sightings travel at 299,792 km/s. A ship at Mars hears you 3 to 22 minutes later, a ship at Neptune about 4 hours later. You see everything as it was, not as it is.</p>
+          <p class="small">For testing, light can be slowed to 1&nbsp;% or 0.1&nbsp;%, to feel the longer distances planned for later, such as other stars.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -148,6 +160,7 @@
       </div>
       <p class="small">From prototype 0.641. The interface is a working draft; the final look comes before release.</p>
       <div class="gallery" id="gallery" tabindex="0" aria-label="Screenshots, use left and right arrow keys">
+        <figure class="shot"><button class="zoom" data-shot="0"><img src="img/race.webp" loading="lazy" width="2400" height="1350" alt="The game map in November 2027: a Route drawn as a wide band from Eros to Earth, more ships on a second Route near Mars, blue planned paths, and red rival tracks."></button><figcaption>First year of a Long race. The wide band is a Route: three Mules bring mineral from Eros to Earth. Blue: your ships and planned paths. Red: the rival, with one ship last seen on its way out and drawn where it probably is now.</figcaption></figure>
         <figure class="shot"><button class="zoom" data-shot="1"><img src="img/route.webp" loading="lazy" width="2400" height="1350" alt="Two Routes as wide bands on the map, from Eros to Earth and from Vesta to Mars, with their bars above the ships that fly them."></button><figcaption>Two mineral Routes: Eros to Earth, selected, and Vesta to Mars. The faint ships on the bands show how far each trip is. Below, each Route has a bar over its ships with its next launch window.</figcaption></figure>
         <figure class="shot"><button class="zoom" data-shot="2"><img src="img/closeup.webp" loading="lazy" width="2400" height="1350" alt="Earth up close in grey with a day and a night side, a Colony Starship lifting off, a Mule landing, and tankers and ships in orbit."></button><figcaption>Earth up close. COL-1 lifts off on the booster launcher, MUL-2 comes in to land, a tanker and a Station Starship wait in orbit. The upper half is in night.</figcaption></figure>
         <figure class="shot"><button class="zoom" data-shot="3"><img src="img/light-delay.webp" loading="lazy" width="2400" height="1350" alt="Orders travelling from Earth to ships near Mars, Venus and Eros along dotted lines."></button><figcaption>Orders on their way from Earth. Each dotted line ends at its ship, the link icon is the order in flight, and each ship card says when it arrives.</figcaption></figure>

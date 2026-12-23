@@ -40,9 +40,9 @@ html { scroll-padding-top: 72px; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-read); font-synthesis: none; overflow-x: clip; }
 a { color: var(--link); }
 /* labels, buttons, names */
-nav, .btn, .chips, .facts span, .out span, .strip figcaption, .strip text, .orbitfig figcaption b, .when, .tag, .facts-table, .credits, .insp, .links .card p:not(.small), .foot { font-family: var(--font-text); }
+nav, .btn, .chips, .facts span, .out span, .strip figcaption, .strip text, .when, .tag, .facts-table, .credits, .insp, .links .card p:not(.small), .foot { font-family: var(--font-text); }
 /* numbers with units, dates, versions */
-.num, .facts b, .out b, .strip .t, #clock .num, .orbitfig figcaption b .num { font-family: var(--font-num); word-spacing: -.25em; }
+.num, .facts b, .out b, .strip .t, #clock .num, .read .num { font-family: var(--font-num); word-spacing: -.25em; }
 #orbitRead .num:first-child { display: inline-block; min-width: 3ch; text-align: right; }
 /* JetBrains Mono is wide (every letter 0.6 of the size), so the headings run smaller than another font would need */
 h1, h2, h3, h4 { font-family: var(--font-num); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5em; }
@@ -85,6 +85,10 @@ p { margin: 0 0 1em; max-width: 68ch; }
 
 /* screenshots */
 .shot { margin: 0; }
+.loop { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #ece5d5; box-shadow: 0 10px 30px -18px rgba(40, 30, 15, .45); }
+.loop video { display: block; width: 100%; height: auto; }
+.loop .nav-btn { position: absolute; right: 10px; bottom: 10px; opacity: .8; }
+.loop .nav-btn:hover, .loop .nav-btn:focus-visible { opacity: 1; }
 .shot figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
 .zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); cursor: zoom-in; box-shadow: 0 10px 30px -18px rgba(40, 30, 15, .45); }
 .zoom img { display: block; width: 100%; height: auto; }
@@ -196,24 +200,28 @@ dialog figcaption { font-size: 15px; margin-top: 10px; max-width: 80ch; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* physics */
-.phys { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px; align-items: start; }
-.orbitfig { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-.orbitfig svg { display: block; width: 100%; aspect-ratio: 1; }
-.orbitfig figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
-.orbitfig figcaption b { display: block; color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
-.orbitfig text { fill: var(--ink); font: 15px var(--font-world); }
-.orbitfig .ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
-.orbitfig .xfer { fill: none; stroke: var(--link); stroke-width: 2; stroke-dasharray: 7 6; }
-.orbitfig .flown { fill: none; stroke: var(--link); stroke-width: 2.5; }
-.orbitfig .pl { fill: var(--ink); }
-.orbitfig .sun { fill: var(--orange); }
-.orbitfig .ship { fill: var(--link); }
-.pillars { display: grid; gap: 16px; }
-.pillars article { display: flex; gap: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
-.pillars h3 { font-size: 20px; }
-.pillars p { font-size: 16px; margin: 0 0 .6em; }
-.pillars p:last-child { margin-bottom: 0; }
+/* physics: three columns, a small moving diagram on top of each */
+.phys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.demo { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px 22px; }
+.demo svg { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: visible; }
+.demo .read { font: 600 15px var(--font-text); margin: 10px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.demo h3 { font-size: 20px; }
+.demo p:not(.read) { font-size: 16px; margin: 0 0 .6em; }
+.demo p.small { font-size: 14px; }
+.demo p:last-child { margin-bottom: 0; }
+.demo text { fill: var(--ink); font: 15px var(--font-world); }
+.demo text.n { font: 13px var(--font-num); word-spacing: -.25em; }
+.demo text.l { font: 13px var(--font-text); fill: var(--muted); }
+.demo .ring, .demo .axis { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.demo .xfer { fill: none; stroke: var(--link); stroke-width: 2; stroke-dasharray: 7 6; }
+.demo .flown { fill: none; stroke: var(--link); stroke-width: 2.5; }
+.demo .pl, .demo .icon { fill: var(--ink); }
+.demo .sun, .demo .ball, .demo .flame { fill: var(--orange); }
+.demo .ship { fill: var(--link); }
+.demo .hull { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.demo .box { fill: none; stroke: var(--ink); stroke-width: 1; }
+.demo .fuel { fill: color-mix(in srgb, var(--link) 30%, var(--card)); }
+.demo .beam { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 0 7; stroke-linecap: round; }
 
 /* roadmap: site.js keeps the tapped button in place itself */
 body { overflow-anchor: none; }
@@ -223,8 +231,7 @@ body { overflow-anchor: none; }
 .links .card { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; }
 .links .card h3 { margin: 2px 0 4px; }
 
-@media (max-width: 900px) { .phys { grid-template-columns: minmax(0, 1fr); } .orbitfig { max-width: 560px; } }
-@media (max-width: 600px) { .orbitfig figcaption b { font-size: 14px; } .pillars article { flex-direction: column; gap: 10px; } }
+@media (max-width: 1000px) { .phys { grid-template-columns: minmax(0, 1fr); } .demo svg { max-width: 420px; margin: 0 auto; } }
 
 /* notice: who made the site and the game */
 .notice { background: var(--navy); color: #f4efe4; font-size: 14px; }
@@ -297,3 +304,4 @@ body { overflow-anchor: none; }
 .insp i { font-style: italic; }
 .insp span { font-size: 13px; color: var(--muted); }
 .ideas-end { margin: 20px 0 0; }
+@media (max-width: 600px) { .loop .nav-btn { width: 36px; height: 36px; min-width: 0; min-height: 0; right: 6px; bottom: 6px; } }
