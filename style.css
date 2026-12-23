@@ -132,6 +132,7 @@ a.card:hover { border-color: var(--navy); }
 .calc .small { margin: 0; }
 .strip { margin: 40px 0 0; }
 #strip { display: block; width: 100%; height: 160px; overflow: visible; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 6px; }
+#strip:focus { outline: none; }
 #strip:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; }
 .strip figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
 .strip figcaption > span > span { display: block; }
@@ -141,14 +142,17 @@ a.card:hover { border-color: var(--navy); }
 .strip .axis { stroke: var(--line); stroke-width: 2; }
 .strip .tick { stroke: var(--line); }
 .strip .orbit { fill: var(--ink); }
-.strip .sun { fill: var(--gold); }
+.strip .sun { fill: var(--orange); }
 .strip .beam { stroke: var(--orange); stroke-width: 3; stroke-linecap: round; }
 #strip[style*=height] .axis { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; opacity: .35; }
 .strip .front { fill: var(--orange); stroke: var(--card); stroke-width: 2; }
-/* the world picked above */
-.strip .w .on, .strip .w.on { fill: var(--blue); font-weight: 700; }
-.strip .t.on { fill: var(--blue); }
-.strip .orbit.on { fill: var(--blue); stroke: var(--blue); stroke-opacity: .3; stroke-width: 9; paint-order: stroke; }
+/* two colours only: orange is the light, ink is everything else. The picked world is bold, with a ring */
+.strip .w .on, .strip .w.on { font-weight: 700; }
+.strip .t.on { fill: var(--ink); }
+.strip .orbit.on { stroke: var(--ink); stroke-opacity: .25; stroke-width: 10; paint-order: stroke; }
+.strip .hit { fill: transparent; }
+#strip.over { cursor: pointer; }
+.strip .hov { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .strip .brk { stroke: var(--muted); fill: none; }
 
 /* status */
