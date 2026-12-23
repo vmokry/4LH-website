@@ -6,7 +6,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 |---|---|
 | `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
-| `site.js` | Light-delay calculator, the light-from-the-Sun strip (click a world, drag, arrow keys, Play; linked both ways with the calculator), gallery arrows, screenshot viewer |
+| `site.js` | The film and moving diagrams, the light-delay table and scrubber (tap a world, drag, arrow keys, Play), gallery arrows, screenshot viewer |
 | `img/` | Screenshots from prototype 0.641 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews, `icon.svg` / `icon-32.png` / `icon-180.png` for browser tabs and the home screen |
 | `fonts/` | The game's four fonts, SIL Open Font License: `text-*` (IBM Plex Sans), `read-*` (IBM Plex Serif), `num-*` (JetBrains Mono; `num-800` is only here, made the same way with the game's `tools/fonts.py`), all copied from the game's `vendor/fonts/`, and Almendra |
 
@@ -19,7 +19,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 - No "coming soon" page left alone for long: real content even at prototype stage.
 - Hard science fiction games (Terra Invicta) sell the realism in plain sentences: "a realistic simulation of Newtonian physics".
 
-**Sections** (round 2, after Vladimir's notes): top bar · hero (name, pitch, status chips, Write to us, Discord and YouTube as "soon", main screenshot, a line that the prototype looks plain for now) · four numbers · Built on real physics (Newtonian gravity, rocket fuel, the speed of light and the slower test light, with a moving Earth–Mars transfer diagram) · What you do (9 features) · Screenshots · Why Four Light-Hours (where the name comes from, light-delay calculator, light from the Sun to scale) · Roadmap (Done, Now, Next, Later) · Contact and fact sheet · credits.
+**Sections** (round 2, after Vladimir's notes): top bar · hero (name, pitch, status chips, Write to us, Discord and YouTube as "soon", main screenshot, a line that the prototype looks plain for now) · four numbers · Built on real physics (Newtonian gravity, rocket fuel, the speed of light and the slower test light, with a moving Earth–Mars transfer diagram) · What you do (9 features) · Screenshots · Why Four Light-Hours (where the name comes from, light-delay table with one time scrubber) · Roadmap (Done, Now, Next, Later) · Contact and fact sheet · credits.
 
 **Tone:** the game's UI rules. Plain sentences and real numbers, no story or flavour text, no emoji, Phosphor icons (regular), JetBrains Mono for headings, Almendra only for world names, as in an atlas (Vladimir 2026-12-23), red only for the rival (it appears only inside the screenshots), nothing green or teal, en dashes. No mention that it runs in a browser, and no mention of other games that took a similar name (inspirations are fine: Vladimir 2026-12-19 asked for an Inspired by list).
 
@@ -38,6 +38,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 **Round 8 (Vladimir 2026-12-23):** the four status blocks (Done, Now, Next, Later), the milestones and the Ideas list are one roadmap: one row of buttons in four groups, one panel below, opening on Now. New future steps: Visual style, Kickstarter and Team, all worded as exploring, with no dates.
 
 **Round 9 (Vladimir 2026-12-23):** a slow silent film of the game map at the top (`img/loop.mp4`, still `img/loop.webp`, 25 s, 2 days a second, no camera moves: he wants it calm), and three columns under Built on real physics, each with a small moving diagram drawn in `site.js`: the transfer to Mars, a Colony Starship burning its tank (rocket equation with the game's numbers), an order and its report at light speed. They move only while on screen; the button on the film stops them all; with reduced motion they stand still.
+
+**Round 10 (Vladimir 2026-12-23):** Why Four Light-Hours has one control: a row per world on one time axis (order there, report back, both numbers), the orange light is the scrubber, one tap on a row picks the world. The world buttons and the separate Light delay box are gone.
 
 **Decided (Vladimir 2026-12-15):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 

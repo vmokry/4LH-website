@@ -12,160 +12,115 @@
     return m ? `${h} h ${m} min` : `${h} h`;
   };
 
-  // Light delay from Earth: average orbit radius in AU (circles, so closest = |a − 1|, farthest = a + 1)
-  const WORLDS = [
-    { n: 'Moon', s: [1.21, 1.35] },
-    { n: 'Mercury', a: 0.387 }, { n: 'Venus', a: 0.723 }, { n: 'Mars', a: 1.524 }, { n: 'Ceres', a: 2.77 },
-    { n: 'Jupiter', a: 5.203 }, { n: 'Saturn', a: 9.537 }, { n: 'Uranus', a: 19.19 }, { n: 'Neptune', a: 30.07 },
-  ];
-  const range = (w) => w.s || [Math.abs(w.a - 1) * AU_S, (w.a + 1) * AU_S];
-  const seg = $('worlds');
-  seg.innerHTML = WORLDS.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="false">${w.n}</button>`).join('');
-  // the world picked above, lit on the strip below (the Moon shares Earth's place there)
-  const homeOf = (n) => (n === 'Moon' ? 'Earth' : n);
-  const calcOf = (n) => WORLDS.findIndex((w) => homeOf(w.n) === n);   // the way back: Earth on the strip = the Moon's delay above
-  let picked = '';
-  const pick = (i) => {
-    const w = WORLDS[i], [lo, hi] = range(w);
-    for (const b of seg.children) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
-    picked = homeOf(w.n); mark();
-    $('oneWay').textContent = `${fmt(lo)} – ${fmt(hi)}`;
-    $('round').textContent = `${fmt(2 * lo)} – ${fmt(2 * hi)}`;
-    $('calcNote').textContent = w.s ? 'Range from the Moon’s closest to its farthest point.' : 'Range from the closest to the farthest point of average orbits.';
-  };
-  seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pick(+b.dataset.i); glideTo(homeOf(WORLDS[+b.dataset.i].n)); } });
+  {
+    // Why Four Light-Hours: an order leaves Earth for every world at once. One row per world, one time axis for all rows:
+    // the solid line is the order on its way there, the dotted line its report on the way back. The orange light is the time since the order left.
+    // Delay = mean distance from Earth over all positions of two circular orbits (radius in AU); the Moon in light-seconds.
+    const mean = (a) => { let t = 0; for (let k = 0; k < 360; k++) t += Math.sqrt(1 + a * a - 2 * a * Math.cos((k + 0.5) * Math.PI / 180)); return t / 360 * AU_S; };
+    const WORLDS = [['Moon', 0, 1.28], ['Mercury', 0.387], ['Venus', 0.723], ['Mars', 1.524], ['Ceres', 2.77], ['Jupiter', 5.203], ['Saturn', 9.537], ['Uranus', 19.19], ['Neptune', 30.07]]
+      .map(([n, a, s]) => ({ n, s: s || mean(a) }));
+    const EVENTS = WORLDS.flatMap((w) => [{ t: w.s, w, msg: `${w.n} has its order` }, { t: 2 * w.s, w, msg: `${w.n} has reported back` }]).sort((p, q) => p.t - q.t);
+    const svg = $('strip'), playBtn = $('play'), MAX = 8.5 * 3600, RATE = 1200, REST = 3;   // 1 second on screen = 20 minutes, then a rest at the end
+    let geo = null, sec = 0, rest = 0, playing = !reduce, onScreen = false, glide = null, picked = '', press = null, last = 0;
 
-  // Light from the Sun to each planet, drawn to scale in time. The light runs Sun -> Neptune on a loop until the visitor drags it or picks a world
-  const PLANETS = [
-    { n: 'Mercury', a: 0.387 }, { n: 'Venus', a: 0.723 }, { n: 'Earth', a: 1 }, { n: 'Mars', a: 1.524 },
-    { n: 'Ceres', a: 2.77 }, { n: 'Jupiter', a: 5.203 }, { n: 'Saturn', a: 9.537 }, { n: 'Uranus', a: 19.19 }, { n: 'Neptune', a: 30.07 },
-  ];
-  const svg = $('strip'), MAX = 4.5 * 3600;
-  let geo = null;
-  const draw = () => {
-    const W = svg.clientWidth, narrow = W < 640;
-    let h = '';
-    if (narrow) {
-      // phones: one row per world, bar length = light time
-      const ROWS = PLANETS, L = 78, R = W - 70, x = (s) => L + (R - L) * s / MAX, H = 26;
-      svg.style.height = (ROWS.length * H + 44) + 'px';
-      ROWS.forEach((p, i) => {
-        const y = 14 + i * H, s = p.a * AU_S;
-        h += `<rect class="hit" data-n="${p.n}" x="0" y="${y - H / 2}" width="${W}" height="${H}"/><text class="w" data-n="${p.n}" x="0" y="${y + 5}">${p.n}</text><line class="axis" x1="${L}" y1="${y}" x2="${x(s)}" y2="${y}"/><circle class="orbit" data-n="${p.n}" cx="${x(s)}" cy="${y}" r="4"/><text class="t" data-n="${p.n}" x="${x(s) + 8}" y="${y + 4}">${fmt(s)}</text>`;
+    const draw = () => {
+      const W = svg.clientWidth, phone = W < 640;
+      // phones: the numbers stand over a track of full width; wider: name, track and numbers share a line
+      const TOP = 30, H = phone ? 46 : 38, L = phone ? 9 : 96, R = phone ? W - 9 : W - 250, C1 = phone ? W - 110 : W - 125, C2 = W;
+      const x = (s) => L + (R - L) * s / MAX, yb = TOP + WORLDS.length * H + 8;
+      svg.style.height = yb + 34 + 'px';
+      let h = `<text class="hd" x="${C1}" y="14" text-anchor="end">There</text><text class="hd" x="${C2}" y="14" text-anchor="end">There and back</text>`;
+      for (let k = 0; k <= 8; k += phone ? 2 : 1) h += `<line class="tick" x1="${x(k * 3600)}" y1="${TOP}" x2="${x(k * 3600)}" y2="${yb}"/><text class="t" x="${x(k * 3600)}" y="${yb + 28}" text-anchor="${phone && !k ? 'start' : 'middle'}">${k ? k + ' h' : '0'}</text>`;
+      h += `<line class="beam" id="beam" y1="${TOP}" y2="${yb}"/>`;
+      WORLDS.forEach((w, i) => {
+        const y0 = TOP + i * H, yt = y0 + (phone ? 19 : H / 2 + 5), y = phone ? y0 + 34 : y0 + H / 2, a = x(w.s), b = x(2 * w.s);
+        h += `<g class="row" data-i="${i}"><rect class="hit" x="${phone ? -8 : -10}" y="${y0}" width="${W + (phone ? 16 : 20)}" height="${H}" rx="6"/>`
+          + `<text class="w" x="0" y="${yt}">${w.n}</text><text class="t there" x="${C1}" y="${yt}" text-anchor="end">${fmt(w.s)}</text><text class="t back" x="${C2}" y="${yt}" text-anchor="end">${fmt(2 * w.s)}</text>`
+          + `<line class="go" x1="${L}" y1="${y}" x2="${a}" y2="${y}"/><line class="ret" x1="${a}" y1="${y}" x2="${b}" y2="${y}"/>`
+          + `<line class="go lit" x1="${L}" y1="${y}" x2="${L}" y2="${y}"/><line class="ret lit" x1="${a}" y1="${y}" x2="${a}" y2="${y}"/>`
+          + `<circle class="orbit" cx="${a}" cy="${y}" r="4"/></g>`;
       });
-      const yb = 14 + ROWS.length * H;
-      for (let k = 0; k <= 4; k++) h += `<text class="t" x="${x(k * 3600)}" y="${yb + 16}" text-anchor="middle">${k} h</text>`;
-      h += `<line class="beam" id="beam" x1="${L}" y1="2" x2="${L}" y2="${yb - 8}"/><circle class="front" id="front" cx="${L}" cy="${yb - 8}" r="8"/>`;
-      svg.innerHTML = h;
-      geo = { x, L, R, v: true, Y: -99 }; mark(); showLight();
-      return;
-    }
-    svg.style.height = '';
-    const L = 14, R = W - 14, Y = 112;
-    const x = (s) => L + (R - L) * s / MAX;
-    h += `<line class="axis" x1="${L}" y1="${Y}" x2="${R}" y2="${Y}"/>`;
-    for (let k = 0; k <= 4; k++) h += `<line class="tick" x1="${x(k * 3600)}" y1="${Y + 6}" x2="${x(k * 3600)}" y2="${Y + 14}"/><text class="t" x="${x(k * 3600)}" y="${Y + 30}" text-anchor="${k ? 'middle' : 'start'}">${k ? k + ' h' : '0'}</text>`;
-    h += `<line class="beam" id="beam" x1="${L}" y1="${Y}" x2="${L}" y2="${Y}"/>`;
-    h += `<circle class="sun" cx="${L}" cy="${Y}" r="9"/>`;
-    for (const p of PLANETS) {
-      const s = p.a * AU_S, px = x(s), end = p.n === 'Neptune' ? 'end' : 'middle';
-      h += `<circle class="orbit" data-n="${p.n}" cx="${px}" cy="${Y}" r="${p.a > 2 ? (p.a > 4 ? 5 : 4) : 3}"/>`;
-      if (p.a > 2) h += `<rect class="hit" data-n="${p.n}" x="${end === 'end' ? px - 74 : px - 37}" y="${Y - 52}" width="${end === 'end' ? 90 : 74}" height="66"/><text class="w" data-n="${p.n}" x="${px}" y="${Y - 34}" text-anchor="${end}">${p.n}</text><text class="t" data-n="${p.n}" x="${px}" y="${Y - 16}" text-anchor="${end}">${fmt(s)}</text>`;
-    }
-    // the four inner planets share 13 minutes: one bracket, one label
-    const x0 = x(0.387 * AU_S), x1 = x(1.524 * AU_S);
-    h += `<path class="brk" d="M${x0} ${Y - 12} V${Y - 18} H${x1} V${Y - 12} M${(x0 + x1) / 2} ${Y - 18} V${Y - 54}"/>`;
-    h += `<text class="w" x="${x0}" y="${Y - 78}">${PLANETS.slice(0, 4).map((p) => `<tspan data-n="${p.n}">${p.n}</tspan>`).join(', ')}</text><text class="t" x="${x0}" y="${Y - 60}">3 to 13 min</text>`;
-    h += `<circle class="front" id="front" cx="${L}" cy="${Y}" r="8"/>`;
-    svg.innerHTML = h;
-    geo = { x, L, R, Y }; mark(); showLight();
-  };
-  const mark = () => { for (const e of svg.querySelectorAll('[data-n]')) e.classList.toggle('on', e.dataset.n === picked); };
+      svg.innerHTML = h + `<line class="axis" x1="${L}" y1="${yb}" x2="${R}" y2="${yb}"/><circle class="front" id="front" cy="${yb}" r="9"/>`;
+      geo = { x, L, R, rows: [...svg.querySelectorAll('.row')] };
+      show();
+    };
 
-  // The light: sec = how far it has run. It plays by itself (1 second on screen = 30 minutes of light),
-  // glides to a world picked above, or follows the pointer and the arrow keys.
-  const clock = $('clock'), playBtn = $('play'), END = PLANETS[PLANETS.length - 1].a * AU_S, RATE = 1800, REST = 1.2;
-  let sec = 0, playing = !reduce, rest = 0, glide = null, last = 0;
-  const showLight = () => {
-    if (!geo) return;
-    const beam = $('beam'), px = geo.x(sec);
-    if (geo.v) beam.setAttribute('x1', px);
-    beam.setAttribute('x2', px); $('front').setAttribute('cx', px);
-    const here = PLANETS.find((p) => Math.abs(p.a * AU_S - sec) < 1), past = PLANETS.filter((p) => p.a * AU_S <= sec).pop();
-    const text = (sec < 1 ? '0 min' : fmt(sec)) + (here ? ` · at ${here.n}` : past ? ` · past ${past.n}` : '');
-    const [time, place] = text.split(' · ');
-    clock.innerHTML = `Light from the Sun: <span class="num">${time}</span>${place ? ' · ' + place : ''}`;
-    svg.setAttribute('aria-valuenow', Math.round(sec / 60)); svg.setAttribute('aria-valuetext', text);
-  };
-  const setPlaying = (on) => { playing = on; playBtn.setAttribute('aria-label', on ? 'Pause the light' : 'Play the light'); playBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play'); };
-  const glideTo = (n) => {
-    const to = PLANETS.find((p) => p.n === n).a * AU_S;
-    setPlaying(false);
-    if (reduce) { sec = to; showLight(); } else glide = { from: sec, to, t: 0 };
-  };
-  const tick = (now) => {
-    const dt = Math.min((now - last) / 1000, 0.1); last = now;
-    if (glide) {
-      glide.t = Math.min(glide.t + dt / 0.7, 1);
-      sec = glide.t === 1 ? glide.to : glide.from + (glide.to - glide.from) * (1 - (1 - glide.t) ** 3);
-      if (glide.t === 1) glide = null;
-      showLight();
-    } else if (playing) {
-      if (sec >= END) { rest += dt; if (rest > REST) { rest = 0; sec = 0; } } else sec = Math.min(sec + dt * RATE, END);
-      showLight();
-    }
+    const show = () => {
+      if (!geo) return;
+      const X = geo.x(sec);
+      $('beam').setAttribute('x1', X); $('beam').setAttribute('x2', X); $('front').setAttribute('cx', X);
+      geo.rows.forEach((g, i) => {
+        const w = WORLDS[i], [go, ret] = g.querySelectorAll('.lit');
+        go.setAttribute('x2', geo.x(Math.min(sec, w.s)));
+        ret.setAttribute('x2', geo.x(Math.min(Math.max(sec, w.s), 2 * w.s)));
+        g.classList.toggle('on', w.n === picked);
+        g.classList.toggle('got', sec >= w.s); g.classList.toggle('done', sec >= 2 * w.s);
+      });
+      // a picked world names its own state; else the latest thing that happened anywhere
+      const w = WORLDS.find((p) => p.n === picked), ev = EVENTS.filter((e) => e.t <= sec + 0.5 && (!w || e.w === w)).pop();
+      const msg = ev ? ev.msg : w ? `order on its way to ${w.n}` : 'orders leave Earth';
+      $('clock').innerHTML = `<span class="num">${sec < 1 ? '0 s' : fmt(sec)}</span> · ${msg}`;
+      svg.setAttribute('aria-valuenow', Math.round(sec / 60));
+      svg.setAttribute('aria-valuetext', `${sec < 1 ? '0 s' : fmt(sec)}: ${msg}`);
+    };
+    const setPlaying = (on) => {
+      playing = on;
+      playBtn.setAttribute('aria-label', on ? 'Pause the light' : 'Play the light');
+      playBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play');
+    };
+    const scrub = (s) => { glide = null; setPlaying(false); picked = ''; sec = Math.min(MAX, Math.max(0, s)); show(); };
+    // one press on a world: its row lights up and the light runs to the moment its report is back
+    const runTo = (w) => {
+      setPlaying(false); picked = w.n;
+      if (reduce) sec = 2 * w.s; else glide = { from: sec, to: 2 * w.s, t: 0 };
+      show();
+    };
+    const tick = (now) => {
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (glide) {
+        glide.t = Math.min(1, glide.t + dt / 0.9);
+        const u = glide.t * glide.t * (3 - 2 * glide.t);
+        sec = glide.from + (glide.to - glide.from) * u;
+        if (glide.t === 1) glide = null;
+        show();
+      } else if (playing && onScreen && !press) {
+        if (sec < MAX) sec = Math.min(MAX, sec + dt * RATE); else if ((rest += dt) > REST) { rest = 0; sec = 0; }
+        show();
+      }
+      requestAnimationFrame(tick);
+    };
+    const secAt = (e) => {
+      const s = (e.clientX - svg.getBoundingClientRect().left - geo.L) / (geo.R - geo.L) * MAX;
+      const near = EVENTS.reduce((p, q) => (Math.abs(q.t - s) < Math.abs(p.t - s) ? q : p));
+      return near.t > 3600 && Math.abs(near.t - s) < 5 * MAX / (geo.R - geo.L) ? near.t : s;   // close to an arrival it snaps there
+    };
+    // a press that moves drags the light; one that doesn't picks the row, or on the time axis moves the light there
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      const g = e.target.closest('.row');
+      press = { x: e.clientX, w: g && WORLDS[+g.dataset.i], drag: false };
+      svg.setPointerCapture(e.pointerId);
+      if (!g) scrub(secAt(e));
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!press) return;
+      if (Math.abs(e.clientX - press.x) > 5) press.drag = true;
+      if (press.drag || !press.w) scrub(secAt(e));
+    });
+    svg.addEventListener('pointerup', () => { if (press && !press.drag && press.w) runTo(press.w); press = null; });
+    svg.addEventListener('pointercancel', () => { press = null; });
+    svg.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 300, ArrowUp: 300, ArrowLeft: -300, ArrowDown: -300, PageUp: 1800, PageDown: -1800 }[e.key];
+      if (step) scrub(sec + step); else if (e.key === 'Home') scrub(0); else if (e.key === 'End') scrub(MAX); else return;
+      e.preventDefault();
+    });
+    playBtn.addEventListener('click', () => { glide = null; picked = ''; if (!playing && sec >= MAX) sec = 0; setPlaying(!playing); show(); });
+    if (reduce) sec = MAX;
+    setPlaying(playing);
+    new ResizeObserver(draw).observe(svg);
+    new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }).observe(svg);
     requestAnimationFrame(tick);
-  };
-
-  // A hand on the light: it stops playing; close to a world it snaps there, and that world is picked above too
-  const scrub = (to) => {
-    setPlaying(false); glide = null;
-    sec = Math.max(0, Math.min(MAX, to)); showLight();
-    const here = PLANETS.find((p) => Math.abs(p.a * AU_S - sec) < 1), i = here ? calcOf(here.n) : -1;
-    if (i >= 0 && picked !== here.n) pick(i);
-  };
-  const scrubTo = (clientX) => {
-    const px = clientX - svg.getBoundingClientRect().left, near = PLANETS.reduce((a, p) => (Math.abs(geo.x(p.a * AU_S) - px) < Math.abs(geo.x(a.a * AU_S) - px) ? p : a));
-    scrub(Math.abs(geo.x(near.a * AU_S) - px) <= 8 ? near.a * AU_S : (px - geo.L) / (geo.R - geo.L) * MAX);
-  };
-  // A click on a world (its dot, name or time; on phones its whole row) sends the light there; a press that moves drags the light
-  const worldAt = (e) => {
-    const box = svg.getBoundingClientRect(), px = e.clientX - box.left, off = (p) => Math.abs(geo.x(p.a * AU_S) - px);
-    if (Math.abs(e.clientY - box.top - geo.Y) <= 14) { const near = PLANETS.reduce((a, p) => (off(p) < off(a) ? p : a)); if (off(near) <= 14) return near.n; }
-    const el = e.target.closest('[data-n]');
-    return el ? el.dataset.n : '';
-  };
-  const hover = (n) => { svg.classList.toggle('over', !!n); for (const el of svg.querySelectorAll('.w[data-n], .w [data-n]')) el.classList.toggle('hov', el.dataset.n === n); };
-  let press = null;
-  svg.addEventListener('pointerdown', (e) => {
-    if (e.button) return;
-    press = { x: e.clientX, n: worldAt(e), drag: false };
-    svg.setPointerCapture(e.pointerId);
-    if (!press.n) { press.drag = true; scrubTo(e.clientX); }
-  });
-  svg.addEventListener('pointermove', (e) => {
-    if (!press) { if (e.pointerType === 'mouse') hover(worldAt(e)); return; }
-    if (!press.drag && Math.abs(e.clientX - press.x) > 4) { press.drag = true; hover(''); }
-    if (press.drag) scrubTo(e.clientX);
-  });
-  svg.addEventListener('pointerup', () => {
-    if (press && !press.drag) { pick(calcOf(press.n)); glideTo(press.n); }
-    press = null;
-  });
-  svg.addEventListener('pointercancel', () => { press = null; });
-  svg.addEventListener('pointerleave', () => hover(''));
-  svg.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 300, ArrowUp: 300, ArrowLeft: -300, ArrowDown: -300, PageUp: 1800, PageDown: -1800 }[e.key];
-    if (step) scrub(sec + step); else if (e.key === 'Home') scrub(0); else if (e.key === 'End') scrub(MAX); else return;
-    e.preventDefault();
-  });
-  playBtn.addEventListener('click', () => { glide = null; if (!playing && sec >= END) sec = 0; setPlaying(!playing); });
-
-  pick(WORLDS.length - 1);
-  if (reduce) sec = END;
-  setPlaying(playing);
-  new ResizeObserver(draw).observe(svg);
-  requestAnimationFrame(tick);
+  }
 
   // The small diagrams share one clock: each repeats every `len` seconds, moves only while it is on screen and stops with
   // the page's Pause button; with reduced motion it stands still at second `still`.
