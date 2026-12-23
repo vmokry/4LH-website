@@ -92,7 +92,8 @@
     beam.setAttribute('x2', px); $('front').setAttribute('cx', px);
     const here = PLANETS.find((p) => Math.abs(p.a * AU_S - sec) < 1), past = PLANETS.filter((p) => p.a * AU_S <= sec).pop();
     const text = (sec < 1 ? '0 min' : fmt(sec)) + (here ? ` · at ${here.n}` : past ? ` · past ${past.n}` : '');
-    clock.textContent = `Light from the Sun: ${text}`;
+    const [time, place] = text.split(' · ');
+    clock.innerHTML = `Light from the Sun: <span class="num">${time}</span>${place ? ' · ' + place : ''}`;
     svg.setAttribute('aria-valuenow', Math.round(sec / 60)); svg.setAttribute('aria-valuetext', text);
   };
   const setPlaying = (on) => { playing = on; playBtn.setAttribute('aria-label', on ? 'Pause the light' : 'Play the light'); playBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play'); };
@@ -172,7 +173,7 @@
         + `<circle class="pl" cx="${ex}" cy="${ey}" r="6"/><text x="${ex + 10}" y="${ey - 8}">Earth</text>`
         + `<circle class="pl" cx="${mx}" cy="${my}" r="5"/><text x="${mx + 10}" y="${my - 8}">Mars</text>`
         + `<circle class="ship" cx="${sx}" cy="${sy}" r="5"/>`;
-      read.textContent = `Day ${Math.round(Math.min(t, HALF) * 365.25)} · ${s.r.toFixed(2)} AU from the Sun · ${s.v.toFixed(1)} km/s`;
+      read.innerHTML = `Day <span class="num">${Math.round(Math.min(t, HALF) * 365.25)}</span> · <span class="num">${s.r.toFixed(2)} AU</span> from the Sun · <span class="num">${s.v.toFixed(1)} km/s</span>`;
     };
     const RUN = 7, REST = 1.6;                                          // seconds on screen for the trip, pause at Mars
     if (reduce) frame(HALF / 2);

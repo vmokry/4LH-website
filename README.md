@@ -7,8 +7,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 | `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
 | `site.js` | Light-delay calculator, the light-from-the-Sun strip (drag, arrow keys, Play; linked both ways with the calculator), gallery arrows, screenshot viewer |
-| `img/` | Screenshots from prototype 0.600 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
-| `fonts/` | Almendra (headings h1–h3 and world names), SIL Open Font License |
+| `img/` | Screenshots from prototype 0.620 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews |
+| `fonts/` | The game's four fonts, SIL Open Font License: `text-*` (IBM Plex Sans), `read-*` (IBM Plex Serif), `num-*` (JetBrains Mono), all copied from the game's `vendor/fonts/`, and Almendra |
 
 ## Proposal (2026-12-15)
 
@@ -28,6 +28,8 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 **Round 4 (Vladimir 2026-12-19):** progress to 0.551, new screenshots (new layout, booster units off: they are a retired test option), and a Milestones button group under the roadmap blocks: one button per milestone (Early … M17, Now, M18, M19, Fusion, M20) shows what went into it. Each milestone is an `<article class="ms" id="ms-…">` in `index.html`; site.js shows one at a time (M17 first), without JS all show. History comes from the game's CHANGELOG and ROADMAP.
 
 **Round 5 (Vladimir 2026-12-21):** progress to 0.600, new screenshots (two more: a Route, Saturn up close), the Now panel rewritten, and an Ideas list under the milestones, taken from the game's `IDEAS.md`.
+
+**Round 6 (Vladimir 2026-12-22):** progress to 0.620, all screenshots new, M18 rewritten as the Fission era, and the game's fonts: IBM Plex Serif for sentences, IBM Plex Sans for labels, buttons and names, JetBrains Mono for numbers with units, dates and versions (`<span class="num">`), Almendra for h1–h3 and worlds. The fonts are set once, as `--font-…` at the top of `style.css`. Numbers inside a running sentence stay in the serif.
 
 **Decided (Vladimir 2026-12-15):** no playable build link; a fuller public roadmap; domain fourlighthours.com on Porkbun with GitHub Pages.
 
@@ -50,7 +52,7 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 ## Updating
 
 - New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
-- Version number: search `0.600` in `index.html` (chips, fact sheet, screenshot notes, footer).
+- Version number: search `0.620` in `index.html` (chips, fact sheet, screenshot notes, footer).
 - Ideas: the list under the milestones follows the game's `IDEAS.md`; take an idea off when it is picked for the roadmap.
 - New milestone: add a button in `.ms-bar` and an `<article class="ms">` with the same id; move the Now panel's content into it.
 - Icons: copy the `<path>` of a Phosphor regular icon into a new `<symbol id="i-name" viewBox="0 0 256 256">` in the sprite at the top of `index.html`, use it with `<svg class="i"><use href="#i-name"/></svg>`.
