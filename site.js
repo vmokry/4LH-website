@@ -190,27 +190,32 @@
   }
 
   // A Colony Starship burning its tank, with the game's numbers: 145 t without fuel, 1,920 t of fuel, exhaust 3.727 km/s.
-  // The curve is the rocket equation: the speed still to gain against the fuel left.
+  // Two bars tell it: the weight goes down, the speed goes up, slowly at first and fast near the end (rocket equation).
   {
-    const DRY = 145, FULL = 1920, VE = 3.727, dv = (f) => VE * Math.log((DRY + f) / DRY), TOP = dv(FULL);
+    const DRY = 145, FULL = 1920, VE = 3.727, WET = DRY + FULL, gain = (f) => VE * Math.log(WET / (DRY + f)), TOP = gain(0);
     const HULL = 'M51 40 H284 Q288 40 291 43 L318 66 Q321 69 318 72 L291 95 Q288 98 284 98 H51 Q42 98 42 89 V79 L28 91 V47 L42 59 V49 Q42 40 51 40 Z';
-    const X0 = 47, TW = 186, PX = 66, PW = 266, PY = 262, PH = 118;     // the tank box, the curve's box
-    const gx = (f) => PX + PW * (1 - f / FULL), gy = (v) => PY - PH * v / TOP, fmt = (n) => n.toLocaleString('en-US');
-    let curve = ''; for (let k = 0; k <= 60; k++) { const f = FULL * (1 - k / 60); curve += (k ? 'L' : 'M') + gx(f).toFixed(1) + ' ' + gy(dv(f)).toFixed(1); }
+    const X0 = 47, TW = 186, B0 = 28, BW = 304, WY = 164, SY = 232, BH = 14;     // the tank box; the bars: left edge, width, tops, height
+    const fmt = (n) => n.toLocaleString('en-US'), half = B0 + BW * gain(FULL / 2) / TOP;
+    const RUN = 14, HOLD = 3, FILL = 2, FLOW = FULL / RUN;
+    // specks that the ship passes: they start still and streak by faster as it gains speed
+    const SPECKS = [[20, 14], [95, 26], [170, 8], [240, 20], [330, 12], [352, 30], [8, 112], [60, 122], [140, 112], [205, 126], [290, 110], [345, 118]];
+    const way = (t) => { const m = WET - FLOW * t; return VE * (t - m / FLOW * Math.log(WET / m)); };
     const svgB = $('burn'), read = $('burnRead'); svgB.setAttribute('viewBox', '0 0 360 290');
-    svgB.innerHTML = `<path class="flame" id="flame" d=""/><path class="hull" d="${HULL}"/><rect class="fuel" id="fuel" x="${X0}" y="45" height="48"/><rect class="box" x="${X0}" y="45" width="${TW}" height="48" rx="4"/><rect class="box" x="237" y="45" width="47" height="48" rx="4"/>`
-      + `<text class="n" id="tankN" x="${X0 + TW / 2}" y="74" text-anchor="middle"></text><text class="n" x="260" y="66" text-anchor="middle">100</text><text class="l" x="260" y="82" text-anchor="middle">people</text>`
-      + `<path class="axis" d="M${PX} ${PY - PH} V${PY} H${PX + PW}"/><path class="xfer" d="${curve}"/><path class="flown" id="burnt"/><circle class="ship" id="dot" r="5"/>`
-      + `<text class="n" x="${PX - 8}" y="${PY - PH + 5}" text-anchor="end">9.9</text><text class="l" x="${PX - 8}" y="${PY - PH + 21}" text-anchor="end">km/s</text><text class="n" x="${PX - 8}" y="${PY + 4}" text-anchor="end">0</text>`
-      + `<text class="l" x="${PX}" y="${PY + 20}">full tank</text><text class="l" x="${PX + PW}" y="${PY + 20}" text-anchor="end">empty</text>`;
-    const RUN = 14, HOLD = 2, FILL = 2;
+    const bar = (y, name, id, cls) => `<text class="l" x="${B0}" y="${y - 9}">${name}</text><text class="n" id="${id}N" x="${B0 + BW}" y="${y - 9}" text-anchor="end"></text><rect class="${cls}" id="${id}" x="${B0}" y="${y}" height="${BH}" rx="2"/><rect class="box" x="${B0}" y="${y}" width="${BW}" height="${BH}" rx="2"/>`;
+    svgB.innerHTML = `<path class="speck" id="specks"/><path class="flame" id="flame" d=""/><path class="hull" d="${HULL}"/><rect class="fuel" id="fuel" x="${X0}" y="45" height="48"/><rect class="box" x="${X0}" y="45" width="${TW}" height="48" rx="4"/><rect class="box" x="237" y="45" width="47" height="48" rx="4"/>`
+      + `<text class="l" id="tankN" x="${X0 + TW / 2}" y="74" text-anchor="middle">fuel</text><text class="n" x="260" y="66" text-anchor="middle">100</text><text class="l" x="260" y="82" text-anchor="middle">people</text>`
+      + bar(WY, 'Weight', 'wt', 'fuel') + bar(SY, 'Speed gained', 'sp', 'gain')
+      + `<path class="mark" d="M${half} ${SY - 3} V${SY + BH + 8}"/><text class="l" x="${half - 1}" y="${SY + BH + 23}" text-anchor="middle">half the fuel burned</text>`;
     demo(svgB, RUN + HOLD + FILL, (sec) => {
-      const on = sec < RUN, f = on ? FULL * (1 - sec / RUN) : FULL * Math.max(0, (sec - RUN - HOLD) / FILL), v = dv(f), w = on ? 20 + 3 * Math.sin(sec * 9) : 0;
-      $('fuel').setAttribute('width', (TW * f / FULL).toFixed(1)); $('tankN').textContent = fmt(Math.round(f / 10) * 10) + ' t';
+      const on = sec < RUN, u = Math.max(0, (sec - RUN - HOLD) / FILL), f = on ? FULL * (1 - sec / RUN) : FULL * u;
+      const v = on ? gain(f) : u ? 0 : TOP, w = on ? 20 + 3 * Math.sin(sec * 9) : 0;
+      $('fuel').setAttribute('width', (TW * f / FULL).toFixed(1));
+      $('wt').setAttribute('width', (BW * (DRY + f) / WET).toFixed(1)); $('wtN').textContent = fmt(Math.round((DRY + f) / 5) * 5) + ' t';
+      $('sp').setAttribute('width', (BW * v / TOP).toFixed(1)); $('spN').textContent = v.toFixed(1) + ' km/s';
       $('flame').setAttribute('d', on ? `M27 52 Q${27 - w} 58 ${24 - w} 69 Q${27 - w} 80 27 86 Z` : '');
-      let p = ''; for (let k = 0; k <= 60; k++) { const q = FULL + (f - FULL) * k / 60; p += (k ? 'L' : 'M') + gx(q).toFixed(1) + ' ' + gy(dv(q)).toFixed(1); }
-      $('burnt').setAttribute('d', p); $('dot').setAttribute('cx', gx(f)); $('dot').setAttribute('cy', gy(v));
-      read.innerHTML = `${on ? 'Burning' : f ? 'Refuelling' : 'Empty'} · <span class="num">${v.toFixed(1)} km/s</span> left · ship <span class="num">${fmt(Math.round((DRY + f) / 10) * 10)} t</span>`;
+      const gone = 14 * (on ? way(sec) : way(RUN) + TOP * (Math.min(sec, RUN + HOLD) - RUN)), len = 1 + 3 * v;
+      $('specks').setAttribute('d', SPECKS.map(([x, y]) => `M${(((x - gone) % 360) + 360) % 360} ${y}h${len.toFixed(1)}`).join('')); $('specks').style.opacity = u ? 0 : 1;
+      read.innerHTML = on ? `Burning · <span class="num">${fmt(Math.round(f / 10) * 10)} t</span> of fuel left` : u ? 'A new full tank' : 'Tank empty · the ship keeps its speed';
     }, RUN / 2);
   }
 
