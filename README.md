@@ -6,6 +6,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 |---|---|
 | `index.html` | All page text, the Phosphor icon sprite (inline SVG), the screenshot gallery |
 | `style.css` | Look: the game's paper palette (Tuning colours), light and dark |
+| `stamp.sh` | **Run it before every commit that changes `site.js` or `style.css`**: it writes their version into `index.html`, so browsers never mix an old saved script with a new page |
 | `site.js` | The film and moving diagrams, the light-delay table and scrubber (tap a world, drag, arrow keys, Play), gallery arrows, screenshot viewer |
 | `img/` | Screenshots from prototype 0.641 (WebP, 2400 px wide), `c-*.webp` feature card pictures, `og.jpg` for link previews, `icon.svg` / `icon-32.png` / `icon-180.png` for browser tabs and the home screen |
 | `fonts/` | The game's four fonts, SIL Open Font License: `text-*` (IBM Plex Sans), `read-*` (IBM Plex Serif), `num-*` (JetBrains Mono; `num-800` is only here, made the same way with the game's `tools/fonts.py`), all copied from the game's `vendor/fonts/`, and Almendra |
