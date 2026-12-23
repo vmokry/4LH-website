@@ -228,6 +228,8 @@ body { overflow-anchor: none; }
 /* contact cards side by side with the fact sheet */
 .links { display: grid; gap: 12px; }
 .links .card { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; }
+/* the address is text to copy, not a link: one click selects all of it */
+.mail { -webkit-user-select: all; user-select: all; cursor: text; }
 .links .card h3 { margin: 2px 0 4px; }
 
 @media (max-width: 1000px) { .phys { grid-template-columns: minmax(0, 1fr); } .demo svg { max-width: 420px; margin: 0 auto; } }
