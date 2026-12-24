@@ -76,5 +76,6 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 - Version number: search `0.647` in `index.html` (chip, fact sheet, Now panel) and `0.641` for the screenshots (note above them, footer).
 - The two maps, the cards and the link picture: scripts in the project folder `website-shots/round11/`.
 - Ideas: the Ideas panel of the roadmap follows the game's `IDEAS.md`; take an idea off when it is picked for the roadmap.
+- The AI text (`#ai`, above Credits, opened by Why AI in the top banner) is Vladimir's own statement: change its words only with him.
 - New milestone: add a button to the Done group in `.ms-bar` and an `<article class="ms" id="ms-…">` with the same id; move the Now panel's content into it. A future step is the same in the Next group.
 - Icons: copy the `<path>` of a Phosphor regular icon into a new `<symbol id="i-name" viewBox="0 0 256 256">` in the sprite at the top of `index.html`, use it with `<svg class="i"><use href="#i-name"/></svg>`.
