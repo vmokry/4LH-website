@@ -70,10 +70,12 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 5. **HTTPS:** after DNS works, tick Enforce HTTPS in repository → Settings → Pages (the box can take up to 24 hours to appear).
 6. **Email:** the Gmail address stays the contact; no mail records needed. Later, Porkbun email forwarding can send something like `hello@fourlighthours.com` on to the Gmail.
 
+**Round 12 (Vladimir):** text to 0.698: Now has six points (upgrades, straight trips from a moon, the rival going outward), mineral is called taenite as in the game, trip prices on the map in the short list. Shots stay at 0.641 until the next picture round; the note above them says taenite was still called mineral.
+
 ## Updating
 
 - New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
-- Version number: search `0.647` in `index.html` (chip, fact sheet, Now panel) and `0.641` for the screenshots (note above them, footer).
+- Version number: search `0.698` in `index.html` (chip, fact sheet, Now panel) and `0.641` for the screenshots (note above them, footer).
 - The two maps, the cards and the link picture: scripts in the project folder `website-shots/round11/`.
 - Ideas: the Ideas panel of the roadmap follows the game's `IDEAS.md`; take an idea off when it is picked for the roadmap.
 - The AI text (`#ai`, above Credits, opened by Why AI in the top banner) is Vladimir's own statement: change its words only with him.
