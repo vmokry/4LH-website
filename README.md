@@ -74,6 +74,7 @@ Values from GitHub's docs (Managing a custom domain for your GitHub Pages site) 
 
 ## Updating
 
+- Visitor counts: Umami, one script line in the `<head>` of `index.html`. `data-domains` makes it count only the live site, so local checks stay out of the numbers.
 - New screenshots: same file names in `img/`, 16:9, about 2400 px wide, WebP. The captions sit next to each `<img>` in `index.html`.
 - Version number: search `0.698` in `index.html` (chip, fact sheet, Now panel) and `0.641` for the screenshots (note above them, footer).
 - The two maps, the cards and the link picture: scripts in the project folder `website-shots/round11/`.
