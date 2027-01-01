@@ -24,7 +24,7 @@ A one-page site in plain HTML, CSS and JavaScript (no framework, no build step).
 
 **Tone:** the game's UI rules. Plain sentences and real numbers, no story or flavour text, no emoji, Phosphor icons (regular), JetBrains Mono for headings, Almendra only for world names, as in an atlas (Vladimir), red only for the rival (it appears only inside the screenshots), nothing green or teal, en dashes. No mention that it runs in a browser, and no mention of other games that took a similar name (inspirations are fine: Vladimir asked for an Inspired by list).
 
-**Round 3 (Vladimir):** a top notice that the site is vibe-coded by Claude and who made the game, with a Credits button; a Credits section at the bottom; an in-game picture on each feature card; new screenshots from 0.519; roadmap with M17 Real rockets done and M18 next. NASA background pictures dropped to keep the one beige look.
+**Round 3 (Vladimir):** a top notice that the site is vibe-coded by AI and who made the game, with a Credits button; a Credits section at the bottom; an in-game picture on each feature card; new screenshots from 0.519; roadmap with M17 Real rockets done and M18 next. NASA background pictures dropped to keep the one beige look.
 
 **Round 4 (Vladimir):** progress to 0.551, new screenshots (new layout, booster units off: they are a retired test option), and a Milestones button group under the roadmap blocks: one button per milestone (Early … M17, Now, M18, M19, Fusion, M20) shows what went into it. Each milestone is an `<article class="ms" id="ms-…">` in `index.html`; site.js shows one at a time (M17 first), without JS all show. History comes from the game's CHANGELOG and ROADMAP.
 
